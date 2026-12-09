@@ -1,25 +1,31 @@
 /* Jomkumpul Campus material styles. Loaded after the portal and sign-in styles. */
 
 :root {
-  --mesh:
-    radial-gradient(ellipse at 8% 0%, #fb923c20, transparent 55%),
-    radial-gradient(ellipse at 100% 90%, #ec489921, transparent 55%),
-    #fff7f4;
-  --glass: linear-gradient(155deg, #fff, #fff7f4);
-  --glass-strong: #fffaf8;
-  --glass-line: #fff;
+  --brand-orange: #fa5202;
+  --brand-red-orange: #fb3613;
+  --brand-red: #f60d23;
+  --brand-magenta: #b8128c;
+  --brand-gradient: linear-gradient(115deg, var(--brand-orange), var(--brand-red-orange) 30%, var(--brand-red) 58%, var(--brand-magenta));
+  /* Shade the gradient beneath white labels to preserve text contrast. */
+  --brand-filled: linear-gradient(#32051842, #32051842), var(--brand-gradient);
+  --brand-ink: #a21b37;
+  --glass: linear-gradient(155deg, #fff 45%, #fff8f8);
+  --glass-strong: #fff;
+  --glass-line: #f4e7e9;
   --glass-blur: none;
-  --glass-shadow: inset 0 1px 0 #fff, 0 2px 5px #6b1d3a0a, 0 14px 32px -12px #6b1d3a26;
+  --glass-shadow: inset 0 1px 0 #fff, 0 2px 5px #6b1d3a08, 0 14px 28px -14px #6b1d3a29;
   --raised-shadow: inset 0 1px 0 #fff, 0 4px 12px #6b1d3a12;
   --inset-shadow: inset 0 2px 5px #6b1d3a12, 0 1px 0 #fff;
-  --canvas: transparent;
-  --surface: #fffaf8;
-  --line: #f1d9df;
+  --canvas: #fff;
+  --surface: #fff8f8;
+  --line: #f1e4e7;
+  --control-h: 44px;
+  --fs-h1: clamp(24px, 4vw, 36px);
+  --fs-lg: 17px;
+  --fs-balance: clamp(40px, 7vw, 56px);
 }
 
-html { background: #fff7f4; }
-body, body:has(.campus-login) { background: var(--mesh) fixed; }
-
+html, body, body:has(.campus-login) { background: #fff; }
 /* The logo files have a white backdrop: blend it into the glass */
 .brand img, .drawer-brand img, .drawer-banner img, .sidebar-brand img, .app-sidebar img, .chrome-inner .brand img, .login-logo { mix-blend-mode: multiply; }
 
@@ -632,45 +638,96 @@ html:lang(ta) .scan-screen h1 { font-family: "Noto Sans Tamil Variable", sans-se
 .role-merchant .portal-nav .dock-home .nav-icon svg g { stroke-width: revert-layer; }
 @media (width < 992px) and (height < 760px) { .scan-screen { gap: 12px; } .scan-screen h1 { font-size: 26px; margin: 0; } .scan-logo { width: 170px; } .scan-gallery { min-height: 54px; } .scan-mode button { min-height: 42px; } }
 
-/* Shared elevation for cards, compact controls and navigation. */
+/* Shared Material 3 surfaces and controls */
 .panel, .card, .guide, .child-card, .stat, dialog {
   border-radius: 24px;
 }
 
-.wallet-card {
-  box-shadow: 0 12px 24px -10px #6b1d3a45, inset 0 1px 0 #ffffff75;
+.portal-main .page-heading h1,
+.role-merchant .portal-main .page-heading:has(.checkout-art, .heading-art) h1 {
+  font: 750 var(--fs-h1)/1.15 var(--font);
+  letter-spacing: -0.035em;
+  color: transparent;
+  background-image: var(--brand-filled);
 }
 
-:where(.activity-list, .table-wrap, .order-list, .message-thread, .empty) {
-  border-radius: 16px;
+html:lang(ta) .portal-main .page-heading h1 {
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
 }
+
+.wallet-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0;
+  background: var(--brand-filled);
+  box-shadow: 0 14px 30px -14px #b8128c73;
+}
+
+.wallet-card .wallet-content { padding: clamp(20px, 4vw, 32px); }
+.wallet-card .wallet-decoration {
+  display: block;
+  position: absolute;
+  inset: auto -18px -38px auto;
+  z-index: -1;
+  color: #ffffff24;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+.wallet-decoration svg { width: 190px; height: 190px; }
+.wallet-card :is(.balance-caption, .balance span) { opacity: 1; }
+.wallet-card .wallet-bottom > span { background: #350b3255; }
 
 .page-chrome, .app-sidebar, .portal-nav, dialog {
   background: var(--glass-strong);
   box-shadow: var(--glass-shadow);
 }
+.page-chrome { border-bottom: 1px solid var(--line); }
+.page-chrome::after { display: none; }
+.sidebar-nav .nav-button { border-radius: 999px; }
+.sidebar-nav .nav-button.active { background: var(--brand-soft); }
+.sidebar-nav .nav-button.active::before { display: none; }
 
+.btn.button, .button.primary, .login-submit, .button.primary.pos-enter,
+.wallet-bottom .button, .child-actions .button {
+  border-radius: 999px;
+}
+.button.primary:not(:disabled), .button.primary.pos-enter:not(:disabled), .login-submit {
+  background: var(--brand-filled);
+  box-shadow: inset 0 1px 0 #ffffff55, 0 8px 18px -8px #a21b3780;
+}
 .button.outline, .utility-tile, .pos-keys .button, .chrome-actions .icon-button,
 .chrome-actions .language-control, .campus-login .language-control {
-  border-radius: 14px;
   box-shadow: var(--raised-shadow);
 }
+.chrome-actions .language-control, .campus-login .language-control { border-radius: 999px; }
 
-.button.primary, .login-submit {
+.portal-main :is(.form-control, .form-select, input:not([type="checkbox"], [type="radio"], [type="file"])),
+dialog :is(.form-control, .form-select), .campus-login .login-field input {
   border-radius: 16px;
-  box-shadow: inset 0 1px 0 #ffffff55, 0 8px 18px -8px #6b1d3a66;
 }
-
-.form-control, .form-select, .campus-login .login-field input {
-  border-radius: 14px;
+.portal-main input:is([type="search"], [type="text"], [type="email"]):not(:focus) {
+  box-shadow: var(--inset-shadow);
 }
-
 .form-control:not(:focus), .form-select:not(:focus), .campus-login .login-field input:not(:focus) {
   box-shadow: var(--inset-shadow);
 }
-
 .language-control .form-select:not(:focus) { box-shadow: none; }
 
+.campus-login {
+  --login-headline: var(--brand-gradient);
+  --login-link: var(--brand-ink);
+  --login-pink: var(--brand-red);
+  background: #fff;
+}
+.campus-login .login-headline {
+  font-family: var(--font);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.campus-login .login-headline span { transform: none; }
 .campus-login .login-panel {
   padding: clamp(18px, 3vw, 32px);
   border: 1px solid var(--glass-line);
@@ -678,31 +735,79 @@ html:lang(ta) .scan-screen h1 { font-family: "Noto Sans Tamil Variable", sans-se
   background: var(--glass);
   box-shadow: var(--raised-shadow);
 }
-
 .campus-login .login-language { right: 20px; }
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 16px);
+  margin-block: 20px;
+}
+.quick-action {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 4px;
+  border: 1px solid var(--glass-line);
+  border-radius: 20px;
+  background: var(--glass);
+  box-shadow: var(--raised-shadow);
+  color: var(--brand-ink);
+  font: 650 var(--fs-sm)/1.25 var(--font);
+  text-align: center;
+  cursor: pointer;
+}
+.quick-action:hover { background: var(--brand-softer); }
+.quick-action:active { box-shadow: var(--inset-shadow); }
+.quick-action-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+}
+.quick-action-icon svg { width: 20px; height: 20px; }
 
 @media (width >= 992px) {
   .campus-login .login-language { right: 0; }
 }
 
 @media (width < 992px) {
-  .role-merchant .portal-nav {
-    background: var(--glass-strong);
-    border: 1px solid var(--glass-line);
-    border-radius: 28px;
-    box-shadow: var(--glass-shadow);
+  .portal-nav, .role-merchant .portal-nav {
+    inset: auto 12px calc(10px + env(safe-area-inset-bottom));
+    width: auto;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    box-shadow: 0 10px 32px #521c3424, 0 2px 6px #521c340d;
     filter: none;
   }
-  .role-merchant .portal-nav .nav-button.active:not(.dock-home) {
-    background: var(--glass);
-    box-shadow: var(--raised-shadow);
+  .portal-nav .nav-button { padding-inline: 2px; }
+  .portal-nav .nav-icon { width: 44px; height: 28px; border-radius: 999px; }
+  .portal-nav .nav-button.active .nav-icon {
+    color: var(--brand-ink);
+    background: var(--brand-soft);
   }
+  .role-merchant .portal-nav .nav-button.active:not(.dock-home) {
+    background: var(--brand-soft);
+    color: var(--brand-ink);
+  }
+  .role-merchant .portal-nav .dock-home::before { display: none; }
   .role-merchant .portal-nav .dock-home,
   .role-merchant .portal-nav .dock-home:not(.active),
   .role-merchant .portal-nav .dock-home.active {
-    background: linear-gradient(180deg, #ff3b4e, #e3123a 55%, #c4062c) !important;
-    box-shadow: inset 0 1px 0 #ffffff66, 0 10px 20px -8px #d10a2f88;
+    background: var(--brand-filled) !important;
+    box-shadow: inset 0 1px 0 #ffffff66, 0 10px 20px -8px #b8128c88;
   }
+  .workspace.app-shell:not(.role-merchant) .app-body {
+    padding-block-end: calc(var(--dock-height) + 28px + env(safe-area-inset-bottom));
+  }
+  body:has(.portal-nav) #toast { bottom: calc(var(--dock-height) + 28px + env(safe-area-inset-bottom)); }
+  .page-scan .app-body::after { display: none; }
 }
 
 /* Light only: never follow the device's dark mode */
