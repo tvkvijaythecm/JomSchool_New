@@ -661,22 +661,53 @@ html:lang(ta) .portal-main .page-heading h1 {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 0;
-  background: var(--brand-filled);
-  box-shadow: 0 14px 30px -14px #b8128c73;
+  border: 1px solid #a70419;
+  border-radius: 26px;
+  background:
+    linear-gradient(126deg, #ffffff28, transparent 36%),
+    linear-gradient(155deg, #ec1736, #c40620 62%, #990619);
+  box-shadow:
+    inset 0 1px 2px #ffffff75,
+    inset 0 -5px 5px #75031863,
+    0 4px 0 #930418,
+    0 16px 26px -14px #85041c99;
 }
 
 .wallet-card .wallet-content { padding: clamp(20px, 4vw, 32px); }
-.wallet-card .wallet-decoration {
-  display: block;
-  position: absolute;
-  inset: auto -18px -38px auto;
-  z-index: -1;
-  color: #ffffff24;
-  transform: rotate(-18deg);
-  pointer-events: none;
+.wallet-card .wallet-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
 }
-.wallet-decoration svg { width: 190px; height: 190px; }
+.wallet-chip {
+  width: 42px;
+  height: 34px;
+  flex: none;
+  border: 1px solid #a76519;
+  border-radius: 10px;
+  background:
+    linear-gradient(#98631f, #98631f) left 0 top 33% / 28% 1px no-repeat,
+    linear-gradient(#98631f, #98631f) right 0 top 33% / 28% 1px no-repeat,
+    linear-gradient(#98631f, #98631f) left 0 bottom 33% / 28% 1px no-repeat,
+    linear-gradient(#98631f, #98631f) right 0 bottom 33% / 28% 1px no-repeat,
+    linear-gradient(145deg, #fff4ac, #efb53e 58%, #d88c24);
+  box-shadow: inset 0 1px 1px #fff8c6, 0 2px 3px #64081080;
+}
+
+.wallet-card-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  max-width: 245px;
+  margin-block: 12px 18px;
+}
+.wallet-card-details span {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #fff4f2, #dfb9be);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 2px #74031680;
+}
 .wallet-card :is(.balance-caption, .balance span) { opacity: 1; }
 .wallet-card .wallet-bottom > span { background: #350b3255; }
 
@@ -861,7 +892,14 @@ dialog, input, select, textarea, button { color-scheme: only light; }
   background: var(--glass);
   box-shadow: var(--glass-shadow);
 }
-.campus-shortcuts h2 { margin: 0 0 12px; }
+.campus-shortcuts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.campus-shortcuts-header h2 { margin: 0; }
 .campus-shortcuts .quick-actions { margin: 0; }
 .campus-shortcuts .quick-action {
   padding: 8px 2px;
@@ -878,8 +916,71 @@ dialog, input, select, textarea, button { color-scheme: only light; }
   box-shadow: var(--raised-shadow);
 }
 
-.page-overview .top-grid .wallet-card { height: auto; }
-.page-overview .top-grid .campus-shortcuts { margin-bottom: 0; }
+.parent-overview-grid { display: grid; gap: 18px; align-items: start; }
+.parent-overview-grid .wallet-card { height: auto; }
+.parent-overview-grid .campus-shortcuts { margin: 0; }
+
+@media (width >= 1200px) {
+  .parent-overview-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+
+.wallet-guide-trigger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--brand-ink);
+  cursor: pointer;
+  anchor-name: --wallet-guide-trigger;
+}
+.wallet-guide-trigger span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 700 14px/1 var(--font);
+}
+.wallet-guide-trigger:hover, .wallet-guide-trigger[aria-expanded="true"] {
+  background: var(--brand-soft);
+}
+
+.wallet-guide-popover {
+  width: min(330px, calc(100vw - 32px));
+  padding: 16px;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 180ms ease, display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+.wallet-guide-popover:popover-open { opacity: 1; }
+.wallet-guide-popover h3 { margin: 0 0 12px; font-size: var(--fs-lg); }
+.wallet-guide-popover ol { margin-bottom: 0; }
+
+@starting-style {
+  .wallet-guide-popover:popover-open { opacity: 0; }
+}
+
+@supports (position-area: bottom span-left) {
+  .wallet-guide-popover {
+    position-anchor: --wallet-guide-trigger;
+    position-area: bottom span-left;
+    position-try-fallbacks: flip-block;
+    inset: auto;
+    margin: 6px 0;
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallet-guide-popover { transition: none; }
+}
 
 @media (width < 992px) {
   .page-chrome { position: sticky; top: 0; }

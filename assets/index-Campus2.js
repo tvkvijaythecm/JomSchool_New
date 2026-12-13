@@ -171,9 +171,10 @@ lucide.createIcons({icons});\``);if(r===void 0)throw Error("`createIcons()` only
     <span class="activity-icon topup">${W(`bell`)}</span>
     <div class="wallet-alert-copy"><strong>${v(`Low points`)}</strong><p role="status">${v(`Your wallet has {0} points, below {1}.`,[`<strong data-wallet-balance></strong>`,Pr])}</p></div>
     ${G(v(`Top up wallet`),`buy`,`plus`,`outline`)}
-  </aside>`}function ui(){let e=F.querySelector(`#low-wallet-alert`);e&&(e.hidden=k.wallet>=Pr,e.hidden||(e.querySelector(`[data-wallet-balance]`).textContent=E(k.wallet)))}function di(){return`<article class="card wallet-card"><div class="wallet-decoration" aria-hidden="true">${W(`wallet`)}</div><div class="wallet-content">
-    <div class="wallet-label"><span class="wallet-icon">${W(`wallet`)}</span> ${v(`Jomkumpul wallet`)}</div>
+  </aside>`}function ui(){let e=F.querySelector(`#low-wallet-alert`);e&&(e.hidden=k.wallet>=Pr,e.hidden||(e.querySelector(`[data-wallet-balance]`).textContent=E(k.wallet)))}function di(){return`<article class="card wallet-card"><div class="wallet-content">
+    <div class="wallet-label"><span class="wallet-chip" aria-hidden="true"></span> ${v(`Jomkumpul wallet`)}</div>
     <div class="balance-caption">${v(`AVAILABLE BALANCE`)}</div><div class="balance">${E(k.wallet)} <span>${v(`pts`)}</span></div>
+    <div class="wallet-card-details" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="wallet-bottom">${G(v(`Buy points`),`buy`,`plus`,`white`)}<span>${v(`1 point = RM1`)}</span></div>
   </div></article>`}function fi(e=!0){return k.children.length?`<div class="child-grid">${k.children.map(t=>`<article class="child-card">
     <div class="child-head">${Xr(t)}<div><h3>${D(t.name)}</h3><p>${D(t.classroom)} · ${D(t.school)}</p></div></div>
@@ -183,10 +184,13 @@ lucide.createIcons({icons});\``);if(r===void 0)throw Error("`createIcons()` only
   </article>`).join(``)}</div>`:`<div class="empty">${v(e?`Add a child to create their school QR card.`:`No child cards to display.`)}</div>`}function pi(e=1/0,t=k.activity){let n={sale:`shopping-bag`,allocation:`arrow-up-right`,topup:`plus`};if(!t.length)return`<div class="empty">${v(`No transactions to display.`)}</div>`;let r=new Map(k.sales.map(e=>[e.id,e]));return`<div class="activity-list">${t.slice(0,e).map(e=>{let t=r.get(e.saleId),i=t?`${t.child} · ${t.items.map(An).join(`, `)}`:e.kind===`topup`?v(e.detail):e.detail;return`<div class="activity-item">
     <span class="activity-icon ${e.kind}">${W(n[e.kind])}</span><div><strong>${D(v(e.title))}</strong><small>${D(i)}</small></div>
     <span class="activity-date">${M(e.date)}</span><strong class="amount ${e.amount>0?`positive`:``}">${v(`{0} pts`,[(e.amount>0?`+`:e.amount<0?`−`:``)+E(Math.abs(e.amount))])}</strong>
-    </div>`}).join(``)}</div>`}function quickActions(actions) {
+    </div>`}).join(``)}</div>`}function quickActions(actions, headerAction = "") {
   const title = {en: "Quick actions", ms: "Tindakan pantas", ta: "விரைவுச் செயல்கள்"}[g];
   return `<section class="campus-shortcuts" aria-labelledby="campus-shortcuts-title">
-    <h2 id="campus-shortcuts-title">${title}</h2>
+    <div class="campus-shortcuts-header">
+      <h2 id="campus-shortcuts-title">${title}</h2>
+      ${headerAction}
+    </div>
     <div class="quick-actions">
     ${actions.map(([label, action, icon, target]) => `<button type="button" class="quick-action"
       data-action="${action}" ${target ? `data-id="${target}"` : ""}>
@@ -196,17 +200,26 @@ lucide.createIcons({icons});\``);if(r===void 0)throw Error("`createIcons()` only
     </div>
   </section>`;
 }
-function mi(){return Y(v(`PARENT DASHBOARD`),v(`Hello, {0}!`,[D(k.parent.name)]),v(`Manage school spending and keep your children ready for the canteen.`))+`<div class="row g-3 top-grid"><div class="col-12 col-xl-7">${di()}
+function walletGuide() {
+  return `<button type="button" class="wallet-guide-trigger" popovertarget="wallet-guide"
+      aria-label="${v(`How it works`)}"><span aria-hidden="true">i</span></button>
+    <div id="wallet-guide" class="wallet-guide-popover guide" popover aria-labelledby="wallet-guide-title">
+      <h3 id="wallet-guide-title">${v(`How it works`)}</h3>
+      <ol>
+        <li><span aria-hidden="true">${W(`wallet`)}</span> ${v(`Buy points for your wallet`)}</li>
+        <li><span aria-hidden="true">${W(`arrow-up-right`)}</span> ${v(`Allocate points to a child’s QR card`)}</li>
+        <li><span aria-hidden="true">${W(`qr-code`)}</span> ${v(`Scan the card at the canteen`)}</li>
+      </ol>
+    </div>`;
+}
+function mi(){return Y(v(`PARENT DASHBOARD`),v(`Hello, {0}!`,[D(k.parent.name)]),v(`Manage school spending and keep your children ready for the canteen.`))+`<div class="parent-overview-grid">${di()}
     ${quickActions([
       ["My wallet", "nav", "wallet", "wallet"],
       ["Add child", "child", "plus"],
       ["My children", "nav", "qr-code", "children"],
       ["Activity", "nav", "receipt-text", "activity"]
-    ])}
-</div><div class="col-12 col-xl-5"><article class="card guide h-100">
-      <span class="guide-icon">${W(`sparkles`)}</span><h2>${v(`How it works`)}</h2>
-      <ol><li><span>${W(`wallet`)}</span> ${v(`Buy points for your wallet`)}</li><li><span>${W(`arrow-up-right`)}</span> ${v(`Allocate points to a child’s QR card`)}</li><li><span>${W(`qr-code`)}</span> ${v(`Scan the card at the canteen`)}</li></ol>
-    </article></div></div>
+    ], walletGuide())}
+    </div>
     <section><div class="section-title"><div><h2>${v(`My children`)}</h2><p>${v(`Manage QR cards and school spending balances.`)}</p></div>${G(v(`Add child`),`child`,`plus`,`outline`)}</div>${fi()}</section>
     <section><div class="section-title"><h2>${v(`Recent activity`)}</h2>${G(v(`View all`),`nav`,`arrow-right`,`text`,`activity`)}</div>${pi(3)}</section>`}function hi(){let e=Bt(k,Vr);return Y(v(`MERCHANT DASHBOARD`),v(`Canteen Checkout`),v(`Scan a student’s QR card and record their food purchase.`),`<svg class="checkout-art" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><defs><linearGradient id="ca-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a2f"/><stop offset=".55" stop-color="#f0305f"/><stop offset="1" stop-color="#c8157f"/></linearGradient><linearGradient id="ca-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient><linearGradient id="ca-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a93"/><stop offset="1" stop-color="#e8205e"/></linearGradient></defs><ellipse cx="60" cy="98" rx="46" ry="4" fill="#e8205e" opacity=".14"/><rect x="18" y="40" width="84" height="54" rx="9" fill="#fff" fill-opacity=".72" stroke="url(#ca-g)" stroke-width="6"/><path d="M50 52c-5 0-8 5-8 10 0 4 2.6 7 6 7.6V84a2 2 0 0 0 4 0V69.6c3.4-.6 6-3.6 6-7.6 0-5-3-10-8-10z" fill="url(#ca-g)"/><path d="M64 52v12a6 6 0 0 0 4 5.6V84a2 2 0 0 0 4 0V69.6a6 6 0 0 0 4-5.6V52a1.6 1.6 0 0 0-3.2 0v10h-1.2V52a1.6 1.6 0 0 0-3.2 0v10h-1.2V52A1.6 1.6 0 0 0 64 52z" fill="url(#ca-g)"/><path d="M14 10a6 6 0 0 1 6-6h80a6 6 0 0 1 6 6v6H14z" fill="url(#ca-p)"/><path d="M8.0 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/><path d="M28.8 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-p)"/><path d="M49.6 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/><path d="M70.4 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-p)"/><path d="M91.2 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/></svg>`)+`${quickActions([
       ["Scan QR", "nav", "scan-qr", "scan"],
