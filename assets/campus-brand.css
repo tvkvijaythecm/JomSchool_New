@@ -31,7 +31,6 @@ html:lang(ta) .portal-main .page-heading h1 {
   font-family: "Noto Sans Tamil Variable", sans-serif; font-weight: 800; font-style: italic; line-height: 1.5;
 }
 .portal-main .page-heading h1:focus { outline: none; }
-.portal-main .page-heading h1:focus-visible { outline: 2px solid var(--highlight); outline-offset: 4px; }
 .eyebrow { color: var(--brand-ink); }
 .page-heading p { color: var(--muted); }
 

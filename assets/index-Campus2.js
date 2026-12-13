@@ -171,12 +171,29 @@ lucide.createIcons({icons});\``);if(r===void 0)throw Error("`createIcons()` only
     <span class="activity-icon topup">${W(`bell`)}</span>
     <div class="wallet-alert-copy"><strong>${v(`Low points`)}</strong><p role="status">${v(`Your wallet has {0} points, below {1}.`,[`<strong data-wallet-balance></strong>`,Pr])}</p></div>
     ${G(v(`Top up wallet`),`buy`,`plus`,`outline`)}
-  </aside>`}function ui(){let e=F.querySelector(`#low-wallet-alert`);e&&(e.hidden=k.wallet>=Pr,e.hidden||(e.querySelector(`[data-wallet-balance]`).textContent=E(k.wallet)))}function di(){return`<article class="card wallet-card"><div class="wallet-content">
-    <div class="wallet-label"><span class="wallet-chip" aria-hidden="true"></span> ${v(`Jomkumpul wallet`)}</div>
-    <div class="balance-caption">${v(`AVAILABLE BALANCE`)}</div><div class="balance">${E(k.wallet)} <span>${v(`pts`)}</span></div>
-    <div class="wallet-card-details" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div class="wallet-bottom">${G(v(`Buy points`),`buy`,`plus`,`white`)}<span>${v(`1 point = RM1`)}</span></div>
-  </div></article>`}function fi(e=!0){return k.children.length?`<div class="child-grid">${k.children.map(t=>`<article class="child-card">
+  </aside>`}function ui(){let e=F.querySelector(`#low-wallet-alert`);e&&(e.hidden=k.wallet>=Pr,e.hidden||(e.querySelector(`[data-wallet-balance]`).textContent=E(k.wallet)))}function di() {
+  return `<article class="card wallet-card" aria-label="${v(`Jomkumpul wallet`)}">
+    <div class="wallet-content">
+      <div class="wallet-face">
+        <div class="wallet-figure">
+          <img class="wallet-wordmark" src="${D(_r)}" alt="" width="655" height="225">
+          <div class="balance-caption">${v(`AVAILABLE BALANCE`)}</div>
+          <div class="balance">${E(k.wallet)} <span>${v(`pts`)}</span></div>
+        </div>
+        <img class="wallet-mascot" src="/assets/campus-wallet-mascot.webp" alt="" width="480" height="480">
+      </div>
+      <div class="wallet-card-details" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="wallet-bottom">
+        <strong class="wallet-cardholder">${D(k.parent.name)}</strong>
+        <div class="wallet-purchase">
+          ${G(v(`Buy points`), `buy`, ``, `white`)}
+          <small>${v(`1 point = RM1`)}</small>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+function fi(e=!0){return k.children.length?`<div class="child-grid">${k.children.map(t=>`<article class="child-card">
     <div class="child-head">${Xr(t)}<div><h3>${D(t.name)}</h3><p>${D(t.classroom)} · ${D(t.school)}</p></div></div>
     <div class="child-balance"><span>${v(`Card balance`)}</span><strong>${E(t.balance)} <small>${v(`pts`)}</small></strong></div>
     ${e?`<p class="daily-spending" data-daily-child="${D(t.id)}"></p>`:``}
