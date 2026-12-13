@@ -171,7 +171,17 @@ lucide.createIcons({icons});\``);if(r===void 0)throw Error("`createIcons()` only
     <span class="activity-icon topup">${W(`bell`)}</span>
     <div class="wallet-alert-copy"><strong>${v(`Low points`)}</strong><p role="status">${v(`Your wallet has {0} points, below {1}.`,[`<strong data-wallet-balance></strong>`,Pr])}</p></div>
     ${G(v(`Top up wallet`),`buy`,`plus`,`outline`)}
-  </aside>`}function ui(){let e=F.querySelector(`#low-wallet-alert`);e&&(e.hidden=k.wallet>=Pr,e.hidden||(e.querySelector(`[data-wallet-balance]`).textContent=E(k.wallet)))}function di() {
+  </aside>`}function ui(){let e=F.querySelector(`#low-wallet-alert`);e&&(e.hidden=k.wallet>=Pr,e.hidden||(e.querySelector(`[data-wallet-balance]`).textContent=E(k.wallet)))}function walletDisplayNumber(parentId) {
+  if (parentId === "demo-parent") return "JKCS 821 5085";
+  // This is a display reference derived from the local account ID.
+  let hash = 0;
+  for (const character of parentId) {
+    hash = Math.imul(hash, 31) + character.codePointAt(0) | 0;
+  }
+  const digits = String((hash >>> 0) % 10_000_000).padStart(7, "0");
+  return `JKCS ${digits.slice(0, 3)} ${digits.slice(3)}`;
+}
+function di() {
   return `<article class="card wallet-card" aria-label="${v(`Jomkumpul wallet`)}">
     <div class="wallet-content">
       <div class="wallet-face">
@@ -184,7 +194,10 @@ lucide.createIcons({icons});\``);if(r===void 0)throw Error("`createIcons()` only
       </div>
       <div class="wallet-card-details" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div class="wallet-bottom">
-        <strong class="wallet-cardholder">${D(k.parent.name)}</strong>
+        <div class="wallet-identity">
+          <strong class="wallet-card-number">${walletDisplayNumber(k.parent.id)}</strong>
+          <strong class="wallet-cardholder" title="${D(k.parent.name)}">${D(k.parent.name)}</strong>
+        </div>
         <div class="wallet-purchase">
           ${G(v(`Buy points`), `buy`, ``, `white`)}
           <small>${v(`1 point = RM1`)}</small>
