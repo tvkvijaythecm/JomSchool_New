@@ -813,3 +813,78 @@ dialog :is(.form-control, .form-select), .campus-login .login-field input {
 /* Light only: never follow the device's dark mode */
 :root, html[data-bs-theme] { color-scheme: only light; }
 dialog, input, select, textarea, button { color-scheme: only light; }
+
+/* Campus home screens */
+:is(.page-overview, .page-dashboard, .page-checkout) .portal-main .page-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 150px;
+  padding: clamp(20px, 5vw, 36px);
+  align-items: center;
+  border-radius: 24px;
+  background: var(--brand-filled);
+  box-shadow: 0 12px 26px -16px #a21b3773;
+}
+:is(.page-overview, .page-dashboard, .page-checkout) .page-heading::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 260px;
+  aspect-ratio: 1;
+  inset: -130px -100px auto auto;
+  border: 32px solid #ffffff19;
+  border-radius: 50%;
+  box-shadow: 0 0 0 26px #ffffff0d;
+}
+:is(.page-overview, .page-dashboard, .page-checkout) .portal-main .page-heading :is(.eyebrow, h1, p) {
+  color: #fff;
+  background: none;
+}
+.page-overview .portal-main .page-heading {
+  min-height: 128px;
+  background: linear-gradient(115deg, #fff2e9, #fff0f7);
+  box-shadow: var(--glass-shadow);
+}
+.page-overview .portal-main .page-heading :is(.eyebrow, h1, p) { color: var(--brand-ink); }
+.page-checkout .page-heading .checkout-art {
+  width: clamp(50px, 14vw, 112px);
+  filter: none;
+}
+.page-checkout .page-heading .eyebrow { border-color: #ffffff80; }
+
+.campus-shortcuts {
+  margin-block: 18px;
+  padding: 16px;
+  border: 1px solid var(--glass-line);
+  border-radius: 22px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+}
+.campus-shortcuts h2 { margin: 0 0 12px; }
+.campus-shortcuts .quick-actions { margin: 0; }
+.campus-shortcuts .quick-action {
+  padding: 8px 2px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.campus-shortcuts .quick-action:hover { background: var(--brand-softer); }
+.campus-shortcuts .quick-action-icon {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--glass-line);
+  background: #fff;
+  box-shadow: var(--raised-shadow);
+}
+
+.page-overview .top-grid .wallet-card { height: auto; }
+.page-overview .top-grid .campus-shortcuts { margin-bottom: 0; }
+
+@media (width < 992px) {
+  .page-chrome { position: sticky; top: 0; }
+  .portal-nav, .role-merchant .portal-nav {
+    max-width: 540px;
+    margin-inline: auto;
+  }
+}

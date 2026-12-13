@@ -184,26 +184,36 @@ lucide.createIcons({icons});\``);if(r===void 0)throw Error("`createIcons()` only
     <span class="activity-icon ${e.kind}">${W(n[e.kind])}</span><div><strong>${D(v(e.title))}</strong><small>${D(i)}</small></div>
     <span class="activity-date">${M(e.date)}</span><strong class="amount ${e.amount>0?`positive`:``}">${v(`{0} pts`,[(e.amount>0?`+`:e.amount<0?`−`:``)+E(Math.abs(e.amount))])}</strong>
     </div>`}).join(``)}</div>`}function quickActions(actions) {
-  return `<div class="quick-actions">
+  const title = {en: "Quick actions", ms: "Tindakan pantas", ta: "விரைவுச் செயல்கள்"}[g];
+  return `<section class="campus-shortcuts" aria-labelledby="campus-shortcuts-title">
+    <h2 id="campus-shortcuts-title">${title}</h2>
+    <div class="quick-actions">
     ${actions.map(([label, action, icon, target]) => `<button type="button" class="quick-action"
       data-action="${action}" ${target ? `data-id="${target}"` : ""}>
       <span class="quick-action-icon" aria-hidden="true">${W(icon)}</span>
       <span>${v(label)}</span>
     </button>`).join("")}
-  </div>`;
+    </div>
+  </section>`;
 }
-function mi(){return Y(v(`PARENT DASHBOARD`),v(`Hello, {0}!`,[D(k.parent.name)]),v(`Manage school spending and keep your children ready for the canteen.`))+`<div class="row g-3 top-grid"><div class="col-12 col-xl-7">${di()}</div><div class="col-12 col-xl-5"><article class="card guide h-100">
-      <span class="guide-icon">${W(`sparkles`)}</span><h2>${v(`How it works`)}</h2>
-      <ol><li><span>${W(`wallet`)}</span> ${v(`Buy points for your wallet`)}</li><li><span>${W(`arrow-up-right`)}</span> ${v(`Allocate points to a child’s QR card`)}</li><li><span>${W(`qr-code`)}</span> ${v(`Scan the card at the canteen`)}</li></ol>
-    </article></div></div>
+function mi(){return Y(v(`PARENT DASHBOARD`),v(`Hello, {0}!`,[D(k.parent.name)]),v(`Manage school spending and keep your children ready for the canteen.`))+`<div class="row g-3 top-grid"><div class="col-12 col-xl-7">${di()}
     ${quickActions([
       ["My wallet", "nav", "wallet", "wallet"],
       ["Add child", "child", "plus"],
       ["My children", "nav", "qr-code", "children"],
       ["Activity", "nav", "receipt-text", "activity"]
     ])}
+</div><div class="col-12 col-xl-5"><article class="card guide h-100">
+      <span class="guide-icon">${W(`sparkles`)}</span><h2>${v(`How it works`)}</h2>
+      <ol><li><span>${W(`wallet`)}</span> ${v(`Buy points for your wallet`)}</li><li><span>${W(`arrow-up-right`)}</span> ${v(`Allocate points to a child’s QR card`)}</li><li><span>${W(`qr-code`)}</span> ${v(`Scan the card at the canteen`)}</li></ol>
+    </article></div></div>
     <section><div class="section-title"><div><h2>${v(`My children`)}</h2><p>${v(`Manage QR cards and school spending balances.`)}</p></div>${G(v(`Add child`),`child`,`plus`,`outline`)}</div>${fi()}</section>
-    <section><div class="section-title"><h2>${v(`Recent activity`)}</h2>${G(v(`View all`),`nav`,`arrow-right`,`text`,`activity`)}</div>${pi(3)}</section>`}function hi(){let e=Bt(k,Vr);return Y(v(`MERCHANT DASHBOARD`),v(`Canteen Checkout`),v(`Scan a student’s QR card and record their food purchase.`),`<svg class="checkout-art" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><defs><linearGradient id="ca-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a2f"/><stop offset=".55" stop-color="#f0305f"/><stop offset="1" stop-color="#c8157f"/></linearGradient><linearGradient id="ca-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient><linearGradient id="ca-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a93"/><stop offset="1" stop-color="#e8205e"/></linearGradient></defs><ellipse cx="60" cy="98" rx="46" ry="4" fill="#e8205e" opacity=".14"/><rect x="18" y="40" width="84" height="54" rx="9" fill="#fff" fill-opacity=".72" stroke="url(#ca-g)" stroke-width="6"/><path d="M50 52c-5 0-8 5-8 10 0 4 2.6 7 6 7.6V84a2 2 0 0 0 4 0V69.6c3.4-.6 6-3.6 6-7.6 0-5-3-10-8-10z" fill="url(#ca-g)"/><path d="M64 52v12a6 6 0 0 0 4 5.6V84a2 2 0 0 0 4 0V69.6a6 6 0 0 0 4-5.6V52a1.6 1.6 0 0 0-3.2 0v10h-1.2V52a1.6 1.6 0 0 0-3.2 0v10h-1.2V52A1.6 1.6 0 0 0 64 52z" fill="url(#ca-g)"/><path d="M14 10a6 6 0 0 1 6-6h80a6 6 0 0 1 6 6v6H14z" fill="url(#ca-p)"/><path d="M8.0 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/><path d="M28.8 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-p)"/><path d="M49.6 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/><path d="M70.4 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-p)"/><path d="M91.2 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/></svg>`)+`<div class="merchant-grid"><div class="checkout-main"><article class="panel checkout-student"><div class="pos-head"><span class="pos-head-icon">${W(`qr-code`)}</span><div><h2>${v(`Student QR Card`)}</h2><p id="card-code-label">${v(`Card code`)}</p></div></div>
+    <section><div class="section-title"><h2>${v(`Recent activity`)}</h2>${G(v(`View all`),`nav`,`arrow-right`,`text`,`activity`)}</div>${pi(3)}</section>`}function hi(){let e=Bt(k,Vr);return Y(v(`MERCHANT DASHBOARD`),v(`Canteen Checkout`),v(`Scan a student’s QR card and record their food purchase.`),`<svg class="checkout-art" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><defs><linearGradient id="ca-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a2f"/><stop offset=".55" stop-color="#f0305f"/><stop offset="1" stop-color="#c8157f"/></linearGradient><linearGradient id="ca-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient><linearGradient id="ca-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a93"/><stop offset="1" stop-color="#e8205e"/></linearGradient></defs><ellipse cx="60" cy="98" rx="46" ry="4" fill="#e8205e" opacity=".14"/><rect x="18" y="40" width="84" height="54" rx="9" fill="#fff" fill-opacity=".72" stroke="url(#ca-g)" stroke-width="6"/><path d="M50 52c-5 0-8 5-8 10 0 4 2.6 7 6 7.6V84a2 2 0 0 0 4 0V69.6c3.4-.6 6-3.6 6-7.6 0-5-3-10-8-10z" fill="url(#ca-g)"/><path d="M64 52v12a6 6 0 0 0 4 5.6V84a2 2 0 0 0 4 0V69.6a6 6 0 0 0 4-5.6V52a1.6 1.6 0 0 0-3.2 0v10h-1.2V52a1.6 1.6 0 0 0-3.2 0v10h-1.2V52A1.6 1.6 0 0 0 64 52z" fill="url(#ca-g)"/><path d="M14 10a6 6 0 0 1 6-6h80a6 6 0 0 1 6 6v6H14z" fill="url(#ca-p)"/><path d="M8.0 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/><path d="M28.8 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-p)"/><path d="M49.6 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/><path d="M70.4 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-p)"/><path d="M91.2 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/></svg>`)+`${quickActions([
+      ["Scan QR", "nav", "scan-qr", "scan"],
+      ["Sales records", "nav", "receipt-text", "records"],
+      ["Settings", "nav", "tab-settings", "settings"],
+      ["Support", "nav", "headset", "messages"]
+    ])}<div class="merchant-grid"><div class="checkout-main"><article class="panel checkout-student"><div class="pos-head"><span class="pos-head-icon">${W(`qr-code`)}</span><div><h2>${v(`Student QR Card`)}</h2><p id="card-code-label">${v(`Card code`)}</p></div></div>
     <form id="scan-form">
       <label class="code-field"><span class="visually-hidden">${v(`Card code`)}</span>${W(`scan-qr`)}<input name="code" placeholder="${v(`e.g. JK-RAJAN`)}" required value="${D(Vr)}"></label>
       <div class="qr-actions">
