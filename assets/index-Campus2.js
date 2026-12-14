@@ -224,18 +224,29 @@ function tabungAlerts() {
     </li>`).join("")}</ul>
   </section>`;
 }
+const tabungJar = '<img class="tabung-jar" src="/assets/campus-tabung-jar.webp" width="480" height="480" alt="">';
+
 function openTabung(child) {
   const savings = child.tabung;
   const unlock = tabungUnlocksAt(savings);
   const blocked = tabungWithdrawalBlock(savings);
-  return Z(v("Tabung · {0}", [D(child.name)]), `<p>${v("Available savings")}: <strong>${T(savings.balance)}</strong></p>
-    <p>${unlock ? v("Next eligible date: {0}", [M(unlock)]) : v("Your three-month savings period starts with your first deposit.")}</p>
-    <div class="form-actions">
+  return Z(v("Tabung · {0}", [D(child.name)]), `<div class="tabung-hero tabung-detail-hero">
+      <div class="tabung-figure">
+        <span>${v("Available savings")}</span>
+        <strong>${T(savings.balance)}</strong>
+      </div>
+      ${tabungJar}
+    </div>
+    <div class="tabung-eligibility">
+      <strong>${v("Withdrawal availability")}</strong>
+      <p>${unlock ? v("Next eligible date: {0}", [M(unlock)]) : v("Your three-month savings period starts with your first deposit.")}</p>
+      ${blocked ? `<p>${v(blocked)}</p>` : ""}
+    </div>
+    <div class="form-actions tabung-actions">
       ${G(v("Save pocket money"), "tabung-save", "plus", "primary", child.id)}
       ${blocked ? "" : G(v("Request withdrawal"), "tabung-withdraw", "wallet", "outline", child.id)}
     </div>
-    ${blocked ? `<p>${v(blocked)}</p>` : ""}
-    <h3>${v("Withdrawal history")}</h3>
+    <h3 class="tabung-history-title">${v("Withdrawal history")}</h3>
     ${savings.withdrawals.length ? `<ul class="tabung-status-list">${savings.withdrawals.map(request => `<li>
       <span>${T(request.amount)} · ${M(request.requestedAt)}</span>${tabungStatus(request)}
     </li>`).join("")}</ul>` : `<p>${v("No withdrawals yet.")}</p>`}`);
@@ -257,8 +268,13 @@ function fi(e=!0){return k.children.length?`<div class="child-grid">${k.children
     <div class="child-head">${Xr(t)}<div><h3>${D(t.name)}</h3><p>${D(t.classroom)} · ${D(t.school)}</p></div></div>
     <div class="child-balance"><span>${v(`Card balance`)}</span><strong>${E(t.balance)} <small>${v(`pts`)}</small></strong></div>
     ${e?`<p class="daily-spending" data-daily-child="${D(t.id)}"></p>`:``}
-    ${e ? `<div class="child-balance tabung-child-balance"><span>Tabung</span><strong>${T(t.tabung.balance)}</strong>
-      ${G(v("View Tabung"), "tabung-open", "wallet", "outline", t.id)}
+    ${e ? `<div class="tabung-hero tabung-child-balance">
+      <div class="tabung-figure">
+        <span>Tabung</span>
+        <strong>${T(t.tabung.balance)}</strong>
+        ${G(v("View Tabung"), "tabung-open", "arrow-right", "outline", t.id)}
+      </div>
+      ${tabungJar}
     </div>` : ""}
     <div class="child-actions">${G(v(`View QR`),`qr`,`qr-code`,`outline`,t.id)}${e?G(v(`Allocate`),`allocate`,`arrow-up-right`,`soft`,t.id)+G(v(`Daily limit`),`daily-limit`,``,`outline`,t.id):``}</div>
   </article>`).join(``)}</div>`:`<div class="empty">${v(e?`Add a child to create their school QR card.`:`No child cards to display.`)}</div>`}let allocationHistoryView = "daily";
