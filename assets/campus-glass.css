@@ -1092,3 +1092,12 @@ dialog, input, select, textarea, button { color-scheme: only light; }
 }
 .tabung-status.is-approved { background: #dff5e9; color: #176443; }
 .tabung-status.is-rejected { background: #fde5e8; color: #9c2341; }
+
+.allocation-period + .allocation-period { margin-top: 18px; }
+.allocation-period-heading {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.allocation-period-heading h3 { margin: 0; }
+.allocation-period-heading strong { color: var(--brand-ink); }
