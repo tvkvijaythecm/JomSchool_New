@@ -266,8 +266,14 @@ function tabungReviewQueue() {
 }
 function fi(e=!0){return k.children.length?`<div class="child-grid">${k.children.map(t=>`<article class="child-card">
     <div class="child-head">${Xr(t)}<div><h3>${D(t.name)}</h3><p>${D(t.classroom)} · ${D(t.school)}</p></div></div>
-    <div class="child-balance"><span>${v(`Card balance`)}</span><strong>${E(t.balance)} <small>${v(`pts`)}</small></strong></div>
-    ${e?`<p class="daily-spending" data-daily-child="${D(t.id)}"></p>`:``}
+    ${e ? `<div class="tabung-hero child-wallet-panel">
+      <div class="tabung-figure">
+        <span>${v("Card balance")}</span>
+        <strong>${E(t.balance)} ${v("pts")}</strong>
+        <p class="daily-spending" data-daily-child="${D(t.id)}"></p>
+      </div>
+      <span class="child-wallet-icon" aria-hidden="true">${W("wallet")}</span>
+    </div>` : `<div class="child-balance"><span>${v("Card balance")}</span><strong>${E(t.balance)} <small>${v("pts")}</small></strong></div>`}
     ${e ? `<div class="tabung-hero tabung-child-balance">
       <div class="tabung-figure">
         <span>Tabung</span>
