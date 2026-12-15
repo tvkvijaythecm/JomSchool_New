@@ -803,7 +803,7 @@ function registrationScreen(step) {
   const next = (title, label, content) => Z(v(title), `
     <form id="parent-onboarding-form" data-step="${step}" class="parent-onboarding">
       ${content}
-      ${Gi(v(label))}
+      ${Gi(step === "intro" ? v(label) + W("arrow-right") : v(label))}
     </form>`);
   const details = entries => `<dl class="parent-profile-details">${entries.map(([label, value]) =>
     `<div><dt>${v(label)}</dt><dd>${D(value)}</dd></div>`).join("")}</dl>`;
@@ -811,11 +811,24 @@ function registrationScreen(step) {
   const pin = () => Q(v("Six-digit PIN"), "pin", "password", 'inputmode="numeric" pattern="[0-9]{6}" autocomplete="new-password"');
 
   switch (step) {
-    case "intro": return next("Register parent", "Create account", `
-      <div class="parent-onboarding-hero"><img src="/assets/campus-wallet-mascot.webp" alt="">
-        <p>${v("Set up your parent account, then activate your JK-Campus wallet.")}</p>
+    case "intro": return next("Step by Step to Register", "Create Account", `
+      <div class="parent-onboarding-hero parent-registration-intro">
+        <img src="/assets/JomKumpul%20Campus%20Family%20Celebration.png.png" width="1536" height="1024" alt="">
+        <p>${v("A parent or guardian must register and set up the student account.")}</p>
       </div>
-      <p class="demo-onboarding-note">${v("Browser demo. Use sample personal details and a sample ID image. WhatsApp verification requires a mobile number you control.")}</p>`);
+      <ol class="parent-registration-steps">
+        <li><span aria-hidden="true">${W("users-round")}</span><div><h3>${v("Register your parent account")}</h3>
+          <p>${v("Enter your full name, email, mobile number, and password.")}</p></div></li>
+        <li><span aria-hidden="true">${W("wallet")}</span><div><h3>${v("Activate your JomKumpul Campus wallet")}</h3>
+          <p>${v("Confirm your details, review your sample ID and set a wallet PIN.")}</p></div></li>
+        <li><span aria-hidden="true">${W("qr-code")}</span><div><h3>${v("Get your student QR")}</h3>
+          <p>${v("Add your child after registration to create their QR card for school.")}</p></div></li>
+      </ol>
+      <p class="demo-onboarding-note">${v("This is a browser demo. Use sample personal details and a sample ID image. WhatsApp verification requires a mobile number you control.")}</p>
+      <label class="parent-registration-ready">
+        <input type="checkbox" name="documentsReady" required>
+        <span>${v("I’m a parent or guardian and have a sample ID ready.")}</span>
+      </label>`);
     case "contact": return next("Create JK-Campus Account", "Next", `
       <p class="onboarding-step">${v("Step 1 of 2")}</p>
       ${Q(v("Full name"), "name", "text", `maxlength="80" value="${D(draft.name ?? "")}" autocomplete="name"`)}
@@ -874,6 +887,8 @@ async function submitParentRegistration(step, values, form) {
   const value = name => String(values[name] ?? "").trim();
   switch (step) {
     case "intro":
+      if (values.documentsReady !== "on") throw Error(v("Confirm that your sample identification image is ready."));
+      return registrationScreen("contact");
     case "duplicate": return registrationScreen("contact");
     case "contact": {
       const contact = qi(value("name"), value("email"), value("phone"));
