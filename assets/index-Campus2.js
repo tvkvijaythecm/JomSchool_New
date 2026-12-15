@@ -322,7 +322,8 @@ function openTabung(child) {
     </li>`).join("")}</ul>` : `<p>${v("No withdrawals yet.")}</p>`}`);
 }
 function tabungRequests() {
-  return k.children.flatMap(child => child.tabung.withdrawals.map(request => ({child, request})))
+  return [...k.children, ...(k.archivedChildren ?? [])]
+    .flatMap(child => child.tabung.withdrawals.map(request => ({child, request})))
     .sort((first, second) => second.request.requestedAt.localeCompare(first.request.requestedAt));
 }
 function tabungReviewQueue() {
@@ -333,6 +334,20 @@ function tabungReviewQueue() {
       ${tabungStatus(request)}
       ${request.status === "pending" ? G(v("Review"), "tabung-review", "", "outline", request.id) : ""}
     </li>`).join("")}</ul>` : `<p>${v("No Tabung withdrawal requests yet.")}</p>`}</section>`;
+}
+function manageChildren() {
+  return Z(v("Manage children"), `
+    <div class="form-actions">${G(v("Add child"), "child", "plus", "primary")}</div>
+    ${k.children.length ? `<ul class="tabung-status-list">${k.children.map(child => `<li>
+      <span>${D(child.name)}</span>
+      ${G(v("Edit"), "edit-child", "", "outline", child.id)}
+      ${G(v("Remove"), "remove-child", "", "outline", child.id)}
+    </li>`).join("")}</ul>` : ""}
+    ${k.archivedChildren?.length ? `<h3>${v("Removed children")}</h3>
+      <ul class="tabung-status-list">${k.archivedChildren.map(child => `<li>
+        <span>${D(child.name)}</span>
+        ${G(v("Restore"), "restore-child", "", "outline", child.id)}
+      </li>`).join("")}</ul>` : ""}`);
 }
 function fi(e=!0){return k.children.length?`<div class="child-grid">${k.children.map(t=>`<article class="child-card">
     <div class="child-head">${Xr(t)}<div><h3>${D(t.name)}</h3><p>${D(t.classroom)} · ${D(t.school)}</p></div></div>
@@ -451,7 +466,7 @@ function mi() {
         <div class="section-title">
           <div><h2 id="overview-children-title">${v("My children")}</h2>
             <p>${v("Manage QR cards and school spending balances.")}</p></div>
-          ${G(v("Add child"), "child", "plus", "outline")}
+          ${G(v("Manage children"), "manage-children", "users-round", "outline")}
         </div>
         ${fi()}
       </section>
@@ -654,7 +669,7 @@ function ki(){if(Br)return`<main class="splash">${Zr}<span class="spinner-border
     </div>`}function Li({resetScroll:e=!1}={}){if(!L)return;zr=Rt();let t=Wt(L,zr);if(B===`messages`){H??=t.findLast(e=>e.to===L&&!e.read)?.from??Ut(L)[0];let n=t.filter(e=>e.from===H||e.to===H);document.hidden||Kt(n,L),F.querySelector(`#thread-title`).textContent=v(P[H]);let r=F.querySelector(`.message-thread`),i=r.scrollHeight-r.scrollTop-r.clientHeight<32;r.innerHTML=qt(n,L),(e||i)&&(r.scrollTop=r.scrollHeight);for(let e of F.querySelectorAll(`.message-peer`)){let n=e.dataset.id;e.setAttribute(`aria-pressed`,String(H===n));let r=t.filter(e=>e.from===n&&e.to===L&&!e.read).length;Ri(e.querySelector(`[data-peer-unread]`),r)}}let n=t.filter(e=>e.to===L&&!e.read).length;F.querySelectorAll(`[data-message-unread]`).forEach(e=>Ri(e,n)),F.querySelector(`#message-unread-label`).textContent=n?v(`{0} unread`,[n]):v(`No unread messages`)}function Ri(e,t){e.hidden=t===0,e.textContent=t>99?`99+`:String(t)}function zi([e,t,n],r=!1){return`<button type="button" class="nav-button${B===e?` active`:``}${r&&e===(L===`merchant`?`scan`:K[L][0][0])?` dock-home`:``}" data-action="nav" data-id="${e}" ${B===e?`aria-current="page"`:``} ${r&&e===`messages`?`aria-describedby="message-unread-label"`:``}>
     <span class="nav-icon">${W(t)}</span><span class="nav-text">${v(n)}</span>
     ${r&&e===`messages`?`<span class="message-badge" data-message-unread aria-hidden="true" hidden></span>`:``}
-  </button>`}function X(){if(ii.disconnect(),F.classList.toggle(`entry-shell`,!L),!L){F.innerHTML=ki(),oi();return}let e={overview:mi,wallet:()=>Y(v(`PARENT PORTAL`),v(`My wallet`),v(`Buy Jomkumpul points and review your wallet transactions.`))+`<div class="wallet-page">${di()}</div><section><div class="section-title"><h2>${v(`Wallet activity`)}</h2></div>${pi()}</section>`,children:()=>Y(v(`PARENT PORTAL`),v(`My children`),v(`Create a static school QR card for each child.`),G(v(`Add child`),`child`,`plus`))+fi()+Zt(k,!1),activity:parentActivity,checkout:hi,scan:scanPage,settings:gi,records:_i,settlements:vi,dashboard:Mi,accounts:Ni,transactions:Fi,messages:Ii},t=v(P[L]),[n,r,i]=K[L],a=L===`merchant`?[[`checkout`,`tab-checkout`,`Checkout`],[`records`,`tab-sales`,`Sales`],[`scan`,`tab-scan`,`Scan QR`],[`settings`,`tab-settings`,`Setting`],[`messages`,`headset`,`Support`]]:[r,i,n,$r];F.innerHTML=`<div class="workspace app-shell role-${L} page-${B}">
+  </button>`}function X(){if(ii.disconnect(),F.classList.toggle(`entry-shell`,!L),!L){F.innerHTML=ki(),oi();return}let e={overview:mi,wallet:()=>Y(v(`PARENT PORTAL`),v(`My wallet`),v(`Buy Jomkumpul points and review your wallet transactions.`))+`<div class="wallet-page">${di()}</div><section><div class="section-title"><h2>${v(`Wallet activity`)}</h2></div>${pi()}</section>`,children:()=>Y(v(`PARENT PORTAL`),v(`My children`),v(`Create a static school QR card for each child.`),G(v("Manage children"), "manage-children", "users-round"))+fi()+Zt(k,!1),activity:parentActivity,checkout:hi,scan:scanPage,settings:gi,records:_i,settlements:vi,dashboard:Mi,accounts:Ni,transactions:Fi,messages:Ii},t=v(P[L]),[n,r,i]=K[L],a=L===`merchant`?[[`checkout`,`tab-checkout`,`Checkout`],[`records`,`tab-sales`,`Sales`],[`scan`,`tab-scan`,`Scan QR`],[`settings`,`tab-settings`,`Setting`],[`messages`,`headset`,`Support`]]:[r,i,n,$r];F.innerHTML=`<div class="workspace app-shell role-${L} page-${B}">
     <aside class="app-sidebar" aria-label="${t}">
       <a class="brand sidebar-brand" href="#" data-action="home">${Zr}</a>
       <p class="sidebar-role">${v(`{0} PORTAL`,[t.toUpperCase()])}</p>
@@ -771,7 +786,47 @@ async function Xi(e){let t=zt(e),n=`${G(v(`Print`),`print-qr`,`printer`,`outline
     </li>`).join(``)}</ul>`:`<div class="order-empty">${W(`cart`)}<strong>${v(`Your order is empty`)}</strong><small>${v(`Add food, drinks or snacks to continue.`)}</small></div>`;{let t=e.reduce((e,t)=>e+t.quantity,0),n=document.querySelector(`#order-count`);n&&(n.textContent=t?t===1?v(`1 item`):v(`{0} items`,[t]):v(`No items added.`))}for(let t of document.querySelectorAll(`[data-order-total]`))t.textContent=T(ia(e));document.querySelector(`#order-submit`).disabled=Wr||!e.length||!Bt(k,Vr)}function sa(e){let t=(U.get(e.id)?.quantity??0)+1;if(t>99)throw Error(v(`You can add up to 99 of the same item in one order.`));U.set(e.id,{...e,quantity:t}),oa()}function ca(){A();for(let[e,t]of U){if(t.manual)continue;let n=k.canteenMenuEnabled&&k.canteenMenu.find(t=>t.id===e);n?U.set(e,{...n,quantity:t.quantity}):U.delete(e)}X()}function $(e){I.close(),X(),q(e)}document.addEventListener(`click`,async e=>{let t=e.target.closest(`[data-action]`);if(!t)return;e.preventDefault();let{action:n,id:r}=t.dataset;try{switch(n){case`home`:return J(L,K[L][0][0]);case`menu`:return Bi();case`highlights`:return Vi();case`set-highlight`:ce(r);for(let e of I.querySelectorAll(`.highlight-choice`))e.setAttribute(`aria-pressed`,String(e.dataset.id===re));return;case`copy-link`:{let e=I.querySelector(`#campus-share-link`),t=I.querySelector(`#share-status`);try{await navigator.clipboard.writeText(e.value),t.textContent=v(`Link copied.`)}catch{e.focus(),e.select(),t.textContent=v(`Copy the selected link.`)}return}case`native-share`:try{await navigator.share({title:`Jomkumpul Campus`,url:I.querySelector(`#campus-share-link`).value})}catch(e){e.name!==`AbortError`&&(I.querySelector(`#share-status`).textContent=v(`Copy the selected link.`))}return;case`install`:return Ui();case`native-install`:if(Yr){let e=Yr;Yr=void 0,I.close(),await e.prompt()}return;case`scroll-top`:return window.scrollTo({top:0,behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`instant`:`smooth`});case`entry-info`:return Z(v(`About Campus`),`<p>${v(`Demo access · registrations stay in this browser`)}</p><div class="sheet-actions">
           
           ${G(v(`Menu`),`menu`,`menu`,`outline`)}
-        </div>`,`sheet`);case`sign-up`:return Z(v(`Sign Up`),`<p>${v(`Choose the account you want to create.`)}</p><div class="sheet-actions signup-choices">${G(v(`Register parent`),`sign-up-role`,`users-round`,`primary`,`parent`)}${G(v(`Register merchant`),`sign-up-role`,`store`,`outline`,`merchant`)}</div>`);case`sign-up-role`:return L||r!==`parent`&&r!==`merchant`?void 0:(R=r,A(),r===`merchant`&&await xi(),Ki(r));case`forgot-password`:return Z(v(`Forgot password?`),`<p>${v(`Accounts are saved only in this browser, so a password cannot be reset by email. Ask Jomkumpul for help with your account.`)}</p><div class="sheet-actions">${G(v(`Done`),`close`,`check`,`outline`)}</div>`);case`logout`:return I.open&&I.close(),sessionStorage.removeItem(Nr),localStorage.removeItem(CR),Vr=``,J(null),document.querySelector(`#login-email`)?.focus();case`nav`:if(L&&(r===`messages`||K[L].some(([e])=>r===e)))return I.dataset.presentation===`drawer`&&I.open&&I.close(),J(L,r);break;case`message-peer`:if(B===`messages`&&Ut(L).includes(r)&&r!==H){let e=document.querySelector(`#message-form`);e.querySelector(`.error`).textContent=``,H=r,e.elements.message.value=Rr.get(H)??``,Li({resetScroll:!0})}return;case`view-sales-day`:return L!==`merchant`&&L!==`admin`?void 0:(V=r,J(L,`records`));case`cal-prev`:case`cal-next`:{if(L!==`merchant`||B!==`records`||!CALM)return;let e=CALM.m+(n===`cal-next`?1:-1);CALM={y:CALM.y+Math.floor(e/12),m:(e%12+12)%12};X();F.querySelector(`[data-action="${n}"]`)?.focus({preventScroll:!0});return}case`cal-day`:{if(L!==`merchant`||B!==`records`)return;V=r;CALOPEN=!1;CALM=null;X();F.querySelector(`.date-trigger`)?.focus({preventScroll:!0});return}case`cal-toggle`:{if(L!==`merchant`||B!==`records`)return;CALOPEN=!CALOPEN;let e=F.querySelector(`.cal-pop`);e.hidden=!CALOPEN;t.setAttribute(`aria-expanded`,String(CALOPEN));CALOPEN&&(e.querySelector(`.cal-day.is-selected`)||e.querySelector(`.cal-day`))?.focus({preventScroll:!0});return}case`reveal-phone`:{if(L!==`merchant`)return;let e=t.closest(`[data-phone-scope]`),i=e.querySelector(`.phone-pin`);if(t.classList.contains(`is-shown`)){let n=k.sales.find(e=>e.id===r);e.querySelector(`[data-phone-text]`).textContent=phoneMask(n?.phone??``);t.classList.remove(`is-shown`);t.setAttribute(`aria-label`,v(`Show phone number`));t.setAttribute(`aria-expanded`,`false`);return}i.hidden=!i.hidden;t.setAttribute(`aria-expanded`,String(!i.hidden));i.hidden||i.querySelector(`input`).focus();return}case`cancel-pin`:{let e=t.closest(`.phone-pin`);e.reset();e.querySelector(`.error`).textContent=``;e.hidden=!0;let n=e.closest(`[data-phone-scope]`).querySelector(`.phone-eye`);n?.setAttribute(`aria-expanded`,`false`);n?.focus();return}case`view-sale`:{if(L!==`merchant`&&L!==`admin`)return;A();let e=k.sales.find(e=>e.id===r);return e?Z(v(`Sales receipt`),Mn(e)):q(v(`This order is no longer available.`))}case`download-sales-report`:if(L!==`merchant`)return;t.disabled=!0;try{let{downloadDailySales:e}=await Ar(async()=>{let{downloadDailySales:e}=await import(`./daily-sales-pdf-BfVQYdIS.js`);return{downloadDailySales:e}},__vite__mapDeps([0,1]));if(L!==`merchant`)return;A();let t=jn(k.sales).find(e=>e.day===r);if(!t)return q(v(`No sales are available for this date.`));await e(t)}finally{t.disabled=!1}return;case`submit-settlement`:{if(L!==`merchant`)return;A();let e=Fn(k).find(e=>e.day===r);return e?Z(v(`Submit daily sales`),Hn(e)):(X(),q(v(`No sales are ready to submit for this day.`)))}case`review-settlement`:{if(L!==`admin`)return;A();let e=Pn(k).find(e=>e.id===r&&e.status===`pending`);return e?Z(v(`Review settlement`),Un(e)):(X(),q(v(`This submission has already been decided.`)))}case`add-order-item`:{if(L!==`merchant`||B!==`checkout`||Wr)return;let e=k.canteenMenuEnabled&&k.canteenMenu.find(e=>e.id===r);return!e||e.revision!==Number(t.dataset.revision)?(ca(),q(v(`The menu changed. Choose the item at its current price.`))):sa(e)}case`remove-order-item`:{if(L!==`merchant`||B!==`checkout`||Wr)return;let e=U.get(r);if(!e)return;e.quantity===1?U.delete(r):U.set(r,{...e,quantity:e.quantity-1}),oa(),F.querySelector(`[data-action="remove-order-item"][data-id="${CSS.escape(r)}"]`)?.focus({preventScroll:!0});return}case`pos-key`:{if(L!==`merchant`||B!==`checkout`||Wr)return;let e=F.querySelector(`#pos-form`);e.elements.price.value=Ur=gn(e.elements.price.value,r),e.querySelector(`.error`).textContent=``;return}case`add-menu-item`:return L!==`merchant`||!k.canteenMenuEnabled?void 0:Z(v(`Add food item`),ln());case`edit-menu-item`:case`remove-menu-item`:{if(L!==`merchant`)return;A();let e=k.canteenMenu.find(e=>e.id===r);return!k.canteenMenuEnabled||!e?(X(),q(v(`This item is no longer available to edit.`))):n===`edit-menu-item`?Z(v(`Edit food item`),ln(e)):Z(v(`Remove food item`),un(e))}case`help-chat`:if(!dr(L))return;Z(v(`Help chat`),mr(L)),hr(I,L,()=>{I.close(),J(L,`messages`)});return;case`replace-qr`:return L===`parent`?(A(),k.children.length?r&&!k.children.some(e=>e.id===r)?q(v(`The child account is no longer available.`)):Z(v(`QR Lost/Replacement`),Qt(k,r)):q(v(`Add a child before replacing a QR.`))):void 0;case`close`:return qrPopupOrigin ? animateQrPopup(true) : I.close();case`buy`:return await Ji();case`cancel-payment`:return await j(e=>{if(e.pending?.id!==r)throw Error(v(`This payment is no longer pending.`));e.pending=null}),$(v(`Payment cancelled.`));case`pay`:{let e;return await j(t=>{if(t.pending?.id!==r)throw Error(v(`This payment is no longer pending.`));e=t.pending.amount,t.wallet=N(t.wallet+e),t.pending=null,Vt(t,`topup`,`Wallet top-up`,`Simulated QR payment`,e)}),$(v(`{0} points added to your wallet.`,[E(e)]))}case`download-ssm`:return L===`admin`?(await xi(),z?$n(z.document):q(v(`No SSM document has been submitted on this browser.`))):void 0;case`child`:Z(v(`Add child`),`<p>${v(`Create a reusable QR card for your child.`)}</p><form id="child-form">${Q(v(`Child’s full name`),`name`,`text`,`maxlength="80"`)}
+        </div>`,`sheet`);case`sign-up`:return Z(v(`Sign Up`),`<p>${v(`Choose the account you want to create.`)}</p><div class="sheet-actions signup-choices">${G(v(`Register parent`),`sign-up-role`,`users-round`,`primary`,`parent`)}${G(v(`Register merchant`),`sign-up-role`,`store`,`outline`,`merchant`)}</div>`);case`sign-up-role`:return L||r!==`parent`&&r!==`merchant`?void 0:(R=r,A(),r===`merchant`&&await xi(),Ki(r));case`forgot-password`:return Z(v(`Forgot password?`),`<p>${v(`Accounts are saved only in this browser, so a password cannot be reset by email. Ask Jomkumpul for help with your account.`)}</p><div class="sheet-actions">${G(v(`Done`),`close`,`check`,`outline`)}</div>`);case`logout`:return I.open&&I.close(),sessionStorage.removeItem(Nr),localStorage.removeItem(CR),Vr=``,J(null),document.querySelector(`#login-email`)?.focus();case`nav`:if(L&&(r===`messages`||K[L].some(([e])=>r===e)))return I.dataset.presentation===`drawer`&&I.open&&I.close(),J(L,r);break;case`message-peer`:if(B===`messages`&&Ut(L).includes(r)&&r!==H){let e=document.querySelector(`#message-form`);e.querySelector(`.error`).textContent=``,H=r,e.elements.message.value=Rr.get(H)??``,Li({resetScroll:!0})}return;case`view-sales-day`:return L!==`merchant`&&L!==`admin`?void 0:(V=r,J(L,`records`));case`cal-prev`:case`cal-next`:{if(L!==`merchant`||B!==`records`||!CALM)return;let e=CALM.m+(n===`cal-next`?1:-1);CALM={y:CALM.y+Math.floor(e/12),m:(e%12+12)%12};X();F.querySelector(`[data-action="${n}"]`)?.focus({preventScroll:!0});return}case`cal-day`:{if(L!==`merchant`||B!==`records`)return;V=r;CALOPEN=!1;CALM=null;X();F.querySelector(`.date-trigger`)?.focus({preventScroll:!0});return}case`cal-toggle`:{if(L!==`merchant`||B!==`records`)return;CALOPEN=!CALOPEN;let e=F.querySelector(`.cal-pop`);e.hidden=!CALOPEN;t.setAttribute(`aria-expanded`,String(CALOPEN));CALOPEN&&(e.querySelector(`.cal-day.is-selected`)||e.querySelector(`.cal-day`))?.focus({preventScroll:!0});return}case`reveal-phone`:{if(L!==`merchant`)return;let e=t.closest(`[data-phone-scope]`),i=e.querySelector(`.phone-pin`);if(t.classList.contains(`is-shown`)){let n=k.sales.find(e=>e.id===r);e.querySelector(`[data-phone-text]`).textContent=phoneMask(n?.phone??``);t.classList.remove(`is-shown`);t.setAttribute(`aria-label`,v(`Show phone number`));t.setAttribute(`aria-expanded`,`false`);return}i.hidden=!i.hidden;t.setAttribute(`aria-expanded`,String(!i.hidden));i.hidden||i.querySelector(`input`).focus();return}case`cancel-pin`:{let e=t.closest(`.phone-pin`);e.reset();e.querySelector(`.error`).textContent=``;e.hidden=!0;let n=e.closest(`[data-phone-scope]`).querySelector(`.phone-eye`);n?.setAttribute(`aria-expanded`,`false`);n?.focus();return}case`view-sale`:{if(L!==`merchant`&&L!==`admin`)return;A();let e=k.sales.find(e=>e.id===r);return e?Z(v(`Sales receipt`),Mn(e)):q(v(`This order is no longer available.`))}case`download-sales-report`:if(L!==`merchant`)return;t.disabled=!0;try{let{downloadDailySales:e}=await Ar(async()=>{let{downloadDailySales:e}=await import(`./daily-sales-pdf-BfVQYdIS.js`);return{downloadDailySales:e}},__vite__mapDeps([0,1]));if(L!==`merchant`)return;A();let t=jn(k.sales).find(e=>e.day===r);if(!t)return q(v(`No sales are available for this date.`));await e(t)}finally{t.disabled=!1}return;case`submit-settlement`:{if(L!==`merchant`)return;A();let e=Fn(k).find(e=>e.day===r);return e?Z(v(`Submit daily sales`),Hn(e)):(X(),q(v(`No sales are ready to submit for this day.`)))}case`review-settlement`:{if(L!==`admin`)return;A();let e=Pn(k).find(e=>e.id===r&&e.status===`pending`);return e?Z(v(`Review settlement`),Un(e)):(X(),q(v(`This submission has already been decided.`)))}case`add-order-item`:{if(L!==`merchant`||B!==`checkout`||Wr)return;let e=k.canteenMenuEnabled&&k.canteenMenu.find(e=>e.id===r);return!e||e.revision!==Number(t.dataset.revision)?(ca(),q(v(`The menu changed. Choose the item at its current price.`))):sa(e)}case`remove-order-item`:{if(L!==`merchant`||B!==`checkout`||Wr)return;let e=U.get(r);if(!e)return;e.quantity===1?U.delete(r):U.set(r,{...e,quantity:e.quantity-1}),oa(),F.querySelector(`[data-action="remove-order-item"][data-id="${CSS.escape(r)}"]`)?.focus({preventScroll:!0});return}case`pos-key`:{if(L!==`merchant`||B!==`checkout`||Wr)return;let e=F.querySelector(`#pos-form`);e.elements.price.value=Ur=gn(e.elements.price.value,r),e.querySelector(`.error`).textContent=``;return}case`add-menu-item`:return L!==`merchant`||!k.canteenMenuEnabled?void 0:Z(v(`Add food item`),ln());case`edit-menu-item`:case`remove-menu-item`:{if(L!==`merchant`)return;A();let e=k.canteenMenu.find(e=>e.id===r);return!k.canteenMenuEnabled||!e?(X(),q(v(`This item is no longer available to edit.`))):n===`edit-menu-item`?Z(v(`Edit food item`),ln(e)):Z(v(`Remove food item`),un(e))}case`help-chat`:if(!dr(L))return;Z(v(`Help chat`),mr(L)),hr(I,L,()=>{I.close(),J(L,`messages`)});return;case`replace-qr`:return L===`parent`?(A(),k.children.length?r&&!k.children.some(e=>e.id===r)?q(v(`The child account is no longer available.`)):Z(v(`QR Lost/Replacement`),Qt(k,r)):q(v(`Add a child before replacing a QR.`))):void 0;case`close`:return qrPopupOrigin ? animateQrPopup(true) : I.close();case`buy`:return await Ji();case`cancel-payment`:return await j(e=>{if(e.pending?.id!==r)throw Error(v(`This payment is no longer pending.`));e.pending=null}),$(v(`Payment cancelled.`));case`pay`:{let e;return await j(t=>{if(t.pending?.id!==r)throw Error(v(`This payment is no longer pending.`));e=t.pending.amount,t.wallet=N(t.wallet+e),t.pending=null,Vt(t,`topup`,`Wallet top-up`,`Simulated QR payment`,e)}),$(v(`{0} points added to your wallet.`,[E(e)]))}case`download-ssm`:return L===`admin`?(await xi(),z?$n(z.document):q(v(`No SSM document has been submitted on this browser.`))):void 0;case "manage-children":
+  if (L !== "parent") return;
+  A();
+  return manageChildren();
+case "edit-child":
+case "remove-child": {
+  if (L !== "parent") return;
+  A();
+  const child = k.children.find(child => child.id === r);
+  if (!child) throw Error(v("The child account is no longer available."));
+  if (n === "remove-child") {
+    if (child.tabung.withdrawals.some(request => request.status === "pending")) {
+      throw Error(v("Wait until the pending Tabung withdrawal has been reviewed before removing this child."));
+    }
+    return Z(v("Remove {0}?", [D(child.name)]), `
+      <p>${v("Their QR will stop working while the child is removed. You can restore the child with their balances and history.")}</p>
+      <form id="remove-child-form" data-id="${D(child.id)}">${Gi(v("Remove child"))}</form>`);
+  }
+  return Z(v("Edit child"), `<form id="edit-child-form" data-id="${D(child.id)}">
+    ${Q(v("Child’s full name"), "name", "text", `maxlength="80" value="${D(child.name)}"`)}
+    <p>${v("School")}: ${D(child.school)}</p>
+    <div class="fields">
+      ${Q(v("Class"), "classroom", "text", `maxlength="50" value="${D(child.classroom)}"`)}
+      <label>${v("Year / Form")}<input class="form-control" name="year" maxlength="25" value="${D(child.year ?? "")}" ${child.year ? "required" : ""}></label>
+    </div>
+    <label>${v("Replace photo (optional)")}<input class="form-control" type="file" name="photo" accept="image/*"></label>
+    ${Gi(v("Save changes"))}
+  </form>`);
+}
+case "restore-child": {
+  if (L !== "parent") return;
+  await j(state => {
+    const index = (state.archivedChildren ?? []).findIndex(child => child.id === r);
+    if (index < 0) throw Error(v("The child account is no longer available."));
+    state.children.push(...state.archivedChildren.splice(index, 1));
+  });
+  X();
+  manageChildren();
+  return q(v("Child restored."));
+}
+case`child`:if(L!==`parent`)return;Z(v(`Add child`),`<p>${v(`Create a reusable QR card for your child.`)}</p><form id="child-form">${Q(v(`Child’s full name`),`name`,`text`,`maxlength="80"`)}
     ${Q(v("Last 4 digits of MyKid"), "myKidLastFour", "text", 'inputmode="numeric" pattern="[0-9]{4}" autocomplete="off"')}
     <label>${v("Gender")}
       <select class="form-select" name="gender" required>
@@ -867,6 +922,39 @@ case "tabung-review-form": {
   });
   return $(v(decision === "approved" ? "Withdrawal approved." : "Withdrawal rejected. Points returned to Tabung."));
 }
+case "edit-child-form":
+case "remove-child-form": {
+  if (L !== "parent") return;
+  const removing = t.id === "remove-child-form";
+  const childId = t.dataset.id;
+  const details = removing ? null : {name: r("name"), classroom: r("classroom"), year: r("year")};
+  if (details) {
+    if (!details.name || !details.classroom) throw Error(v("Enter the child’s name and class."));
+    if (n.photo?.size) details.photo = await Qi(n.photo);
+  }
+  if (!t.isConnected || !I.open || L !== "parent") return;
+  await j(state => {
+    const index = state.children.findIndex(child => child.id === childId);
+    if (index < 0) throw Error(v("The child account is no longer available."));
+    const child = state.children[index];
+    if (removing) {
+      if (child.tabung.withdrawals.some(request => request.status === "pending")) {
+        throw Error(v("Wait until the pending Tabung withdrawal has been reviewed before removing this child."));
+      }
+      state.archivedChildren ??= [];
+      state.archivedChildren.push(...state.children.splice(index, 1));
+    } else {
+      if ([...state.children, ...(state.archivedChildren ?? [])].some(other =>
+        other.id !== childId && Zi(other.name) === Zi(details.name))) {
+        throw Error(v("A child account already exists for this name."));
+      }
+      Object.assign(child, details);
+    }
+  });
+  X();
+  manageChildren();
+  return q(v(removing ? "Child removed." : "Child details updated."));
+}
 case "child-form": {
   if (L !== "parent") return;
   const name = r("name");
@@ -889,10 +977,11 @@ case "child-form": {
   if (!t.isConnected || !I.open || L !== "parent") return;
   const id = `JK-${crypto.randomUUID().toUpperCase()}`;
   await j(state => {
-    if (state.children.some(child => child.initialQrCode === qrCode || zt(child) === qrCode)) {
+    const existing = [...state.children, ...(state.archivedChildren ?? [])];
+    if (existing.some(child => child.initialQrCode === qrCode || zt(child) === qrCode)) {
       throw Error(v("A QR card already uses this gender, school code, and MyKid ending."));
     }
-    if (state.children.some(child => Zi(child.name) === Zi(name))) {
+    if (existing.some(child => Zi(child.name) === Zi(name))) {
       throw Error(v("A QR card already exists for this name. Use QR Lost/Replacement if the card is missing."));
     }
     state.children.push({
