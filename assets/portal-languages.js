@@ -2,6 +2,8 @@
 const phrases = {
   "Live chat": ["Sembang langsung", "நேரடி அரட்டை"],
   "Sign out": ["Log keluar", "வெளியேறு"],
+  "Wallet": ["Dompet", "பணப்பை"],
+  "Children": ["Anak", "பிள்ளைகள்"],
   "Dashboard": ["Papan pemuka", "முகப்பு"],
   "Daily": ["Harian", "தினமும்"],
   "available": ["tersedia", "கிடைக்கும்"],

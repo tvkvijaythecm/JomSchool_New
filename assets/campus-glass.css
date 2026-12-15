@@ -1711,28 +1711,63 @@ html:has(.pw-entry), body:has(.pw-entry) {
 .role-parent .page-chrome .brand {display:flex}
 .role-parent .chrome-actions [data-action="logout"] {color:#bf123e}
 .role-parent .portal-nav {
-  display:grid;grid-template-columns:repeat(2,1fr) 1.18fr repeat(2,1fr);
+  display:grid;grid-template-columns:repeat(2,1fr) min(20vw,98px) repeat(2,1fr);
+  align-items:center;gap:1px;
   position:fixed;inset:auto max(7px,env(safe-area-inset-right)) var(--parent-bottom) max(7px,env(safe-area-inset-left));
-  margin:auto;width:auto;max-width:620px;height:auto;z-index:100;
-  padding:7px 8px;border:1px solid #fff;border-radius:40px;
-  background:rgba(255,255,255,.94);backdrop-filter:blur(18px);
-  box-shadow:0 8px 36px #521c3426,0 1px 4px #771c3412;
+  margin:auto;width:auto;max-width:604px;min-height:0;height:auto;z-index:100;
+  padding:8px;border:1px solid #fff;border-radius:40px;
+  background:linear-gradient(#fffffffa,#fffafbf2);backdrop-filter:blur(18px);
+  box-shadow:0 10px 32px #521c3421,0 2px 7px #771c3412,inset 0 -1px 0 #ae123315;
 }
 .role-parent .portal-nav .nav-button {
-  display:flex;flex-direction:column;align-items:center;min-width:0;gap:3px;
-  color:#626776;padding:4px 1px;font-size:clamp(9px,2.7vw,13px);
-  line-height:1.15;letter-spacing:-.025em;border-radius:30px;
+  display:flex;flex-direction:column;align-items:center;min-width:0;gap:4px;
+  color:#606374;padding:3px 0;font-size:clamp(9.5px,2.8vw,13px);
+  line-height:1.2;letter-spacing:-.02em;border-radius:28px;font-weight:560;
+  -webkit-tap-highlight-color:transparent;
 }
 .role-parent .portal-nav .nav-text {white-space:normal;text-align:center;overflow-wrap:anywhere}
-.role-parent .portal-nav .nav-button.active {color:#b60938;font-weight:750}
-.role-parent .portal-nav .nav-icon {height:25px;background:none!important}
-.role-parent .portal-nav .nav-icon svg {width:22px;height:22px}
+.role-parent .portal-nav .nav-button.active:not(.dock-home) {
+  color:#bc0938;font-weight:720;background:#ffedf2;
+}
+/* Give the longer Tamil labels room without shifting the dashboard off center. */
+@media (max-width:550px) {
+  .role-parent .portal-nav:lang(ta) {
+    grid-template-columns:.95fr 1.05fr 16vw 1fr 1fr;
+    padding-inline:6px;
+  }
+  .role-parent .portal-nav:lang(ta) .nav-button:not(.dock-home) {
+    border:0;font-size:clamp(9px,2.6vw,13px);font-weight:560;
+  }
+}
+.role-parent .portal-nav .nav-button .nav-icon {
+  width:auto;height:auto;color:inherit;background:none;box-shadow:none;
+}
+.role-parent .portal-nav .nav-icon svg {width:23px;height:23px}
+.role-parent .portal-nav .nav-button.active .nav-icon svg {stroke-width:2.1}
+.role-parent .portal-nav .message-badge {top:0;right:auto;left:calc(50% + 4px);border:2px solid white}
 .role-parent .portal-nav .nav-button.dock-home,.role-parent .parent-chat {
   color:white;background:var(--parent-accent);
   box-shadow:inset 0 2px 4px #ffffff75,0 6px 15px #ce0f4540;
   border:1px solid #fff9;
 }
-.role-parent .portal-nav .dock-home.active {box-shadow:0 0 0 3px #ffcede,0 6px 15px #ce0f4540}
+.role-parent .portal-nav .nav-button.dock-home {
+  min-height:48px;margin:auto;width:94%;
+  background:radial-gradient(ellipse at 30% 0%,#ffffff36,transparent 62%),var(--parent-accent);
+}
+.role-parent .portal-nav .dock-home.active {
+  box-shadow:inset 0 2px 4px #ffffff75,0 0 0 3px #ffdae4,0 6px 16px #ce0f454d;
+}
+.role-parent .portal-nav .dock-home .nav-icon svg {
+  color:#fff;width:28px;height:28px;filter:drop-shadow(0 1px 2px #96002f42);
+}
+.role-parent .portal-nav .nav-button:focus-visible {outline:2px solid #ad0034;outline-offset:2px}
+@media (hover:hover) {
+  .role-parent .portal-nav .nav-button:not(.dock-home):hover {color:#b60938;background:#fff0f4}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .role-parent .portal-nav .nav-button {transition:transform .16s ease,color .16s ease,background-color .16s ease}
+  .role-parent .portal-nav .nav-button:active {transform:scale(.94)}
+}
 .role-parent .parent-chat {
   position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(88px + var(--parent-bottom));
   display:grid;place-items:center;width:52px;height:52px;z-index:99;border-radius:50%;
@@ -1771,7 +1806,6 @@ html:has(.pw-entry [data-portal="parent"]),body:has(.pw-entry [data-portal="pare
   .pw-entry:has([data-portal="parent"]) .entry-language {display:none}
   .pw-entry:lang(ta) #login-form[data-portal="parent"] .pw-options {gap:1px;font-size:10px}
 }
-.role-parent .portal-nav .dock-home .nav-icon {color:white}
 @media(max-width:480px){
   .role-parent .parent-chat {
     width:44px;height:44px;right:max(6px,env(safe-area-inset-right));
