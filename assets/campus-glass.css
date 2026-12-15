@@ -1272,3 +1272,36 @@ dialog[data-qr-popup] {
 }
 .allocation-period-heading h3 { margin: 0; }
 .allocation-period-heading strong { color: var(--brand-ink); }
+
+.parent-onboarding { display: grid; gap: 10px; }
+.parent-onboarding-hero {
+  display: grid;
+  justify-items: center;
+  padding: 12px 16px;
+  border-radius: 20px;
+  background: linear-gradient(140deg, #fff3e8, #ffeaf4);
+  text-align: center;
+}
+.parent-onboarding-hero img { width: 112px; height: auto; }
+.parent-onboarding-hero p { margin: 6px 0 0; }
+.demo-onboarding-note {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fff3e4;
+  color: #623507;
+}
+.onboarding-step { color: var(--brand-ink); font-weight: 750; }
+.parent-profile-avatar { display: grid; justify-items: center; margin-block: 10px; }
+.parent-profile-avatar .avatar { width: 72px; height: 72px; object-fit: cover; }
+.parent-id-preview {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--brand-softer);
+}
+.parent-profile-details > div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.parent-profile-details dt { color: var(--muted); font-size: var(--fs-sm); }
+.parent-profile-details dd { margin: 2px 0 0; overflow-wrap: anywhere; }
