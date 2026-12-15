@@ -1699,3 +1699,86 @@ html:has(.pw-entry), body:has(.pw-entry) {
   .pw-entry #login-form .pw-input input,.pw-entry .pw-input button { height:34px; }
   .pw-entry #login-form .pw-go { min-height:34px; }
 }
+
+/* Parent workspace uses the same bottom navigation at every width. */
+.workspace.app-shell.role-parent {
+  display:block;
+  background:none;
+  --parent-bottom:calc(10px + env(safe-area-inset-bottom));
+  --parent-accent:linear-gradient(145deg,#ff5262,#e7113d 52%,#ac073b);
+}
+.workspace.app-shell.role-parent .app-body {padding-bottom:calc(148px + var(--parent-bottom))}
+.role-parent .page-chrome .brand {display:flex}
+.role-parent .chrome-actions [data-action="logout"] {color:#bf123e}
+.role-parent .portal-nav {
+  display:grid;grid-template-columns:repeat(2,1fr) 1.18fr repeat(2,1fr);
+  position:fixed;inset:auto max(7px,env(safe-area-inset-right)) var(--parent-bottom) max(7px,env(safe-area-inset-left));
+  margin:auto;width:auto;max-width:620px;height:auto;z-index:100;
+  padding:7px 8px;border:1px solid #fff;border-radius:40px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(18px);
+  box-shadow:0 8px 36px #521c3426,0 1px 4px #771c3412;
+}
+.role-parent .portal-nav .nav-button {
+  display:flex;flex-direction:column;align-items:center;min-width:0;gap:3px;
+  color:#626776;padding:4px 1px;font-size:clamp(9px,2.7vw,13px);
+  line-height:1.15;letter-spacing:-.025em;border-radius:30px;
+}
+.role-parent .portal-nav .nav-text {white-space:normal;text-align:center;overflow-wrap:anywhere}
+.role-parent .portal-nav .nav-button.active {color:#b60938;font-weight:750}
+.role-parent .portal-nav .nav-icon {height:25px;background:none!important}
+.role-parent .portal-nav .nav-icon svg {width:22px;height:22px}
+.role-parent .portal-nav .nav-button.dock-home,.role-parent .parent-chat {
+  color:white;background:var(--parent-accent);
+  box-shadow:inset 0 2px 4px #ffffff75,0 6px 15px #ce0f4540;
+  border:1px solid #fff9;
+}
+.role-parent .portal-nav .dock-home.active {box-shadow:0 0 0 3px #ffcede,0 6px 15px #ce0f4540}
+.role-parent .parent-chat {
+  position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(88px + var(--parent-bottom));
+  display:grid;place-items:center;width:52px;height:52px;z-index:99;border-radius:50%;
+}
+.role-parent .parent-chat svg {width:25px;height:25px}
+.role-parent .parent-chat .message-badge {position:absolute;top:-4px;right:-4px;border:2px solid white}
+@media(min-width:800px){
+  .role-parent .parent-chat {bottom:calc(10px + var(--parent-bottom));right:26px}
+}
+#dialog[open][data-presentation="parent-chat"] {
+  position:fixed;inset:auto max(12px,env(safe-area-inset-right)) auto auto;
+  top:calc(var(--login-top,0px) + var(--login-height,100dvh) - max(15px,env(safe-area-inset-bottom)));
+  transform:translateY(-100%);animation:none;
+  margin:0;padding:16px;display:flex;flex-direction:column;gap:12px;
+  width:min(390px,calc(100vw - 24px));height:min(530px,calc(var(--login-height,100dvh) - 48px));
+  max-height:none;border-radius:24px;background:white;
+}
+#dialog[data-presentation="parent-chat"] .dialog-head {margin:0;padding:0;flex:none}
+#dialog[data-presentation="parent-chat"] .message-thread {
+  min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;background:#fff6f8;
+  border-radius:15px;padding:10px;
+}
+#parent-chat-form {display:grid;grid-template-columns:1fr 46px;align-items:center;gap:8px}
+#parent-chat-form textarea {font-size:16px;min-width:0;min-height:44px;resize:none;padding:9px;border-radius:14px}
+#parent-chat-form button {background:linear-gradient(145deg,#ff5262,#c30640);border-radius:50%;height:46px;padding:0}
+#parent-chat-form .error {grid-column:1/-1;margin:0}
+#parent-chat-form .error:empty {display:none}
+html:has(.pw-entry [data-portal="parent"]),body:has(.pw-entry [data-portal="parent"]) {
+  position:fixed;inset:0;width:100%;overflow:clip;overscroll-behavior:none;
+}
+.pw-entry:has([data-portal="parent"]) {
+  top:var(--login-top,0px);height:var(--login-height,100dvh);
+  padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);
+}
+@container login (height < 440px) {
+  .pw-entry:has([data-portal="parent"]) .entry-language {display:none}
+  .pw-entry:lang(ta) #login-form[data-portal="parent"] .pw-options {gap:1px;font-size:10px}
+}
+.role-parent .portal-nav .dock-home .nav-icon {color:white}
+@media(max-width:480px){
+  .role-parent .parent-chat {
+    width:44px;height:44px;right:max(6px,env(safe-area-inset-right));
+    bottom:calc(82px + var(--parent-bottom));
+  }
+  .role-parent .parent-chat svg {width:22px;height:22px}
+}
+@media(max-width:360px) and (max-height:625px){
+  .role-parent .wallet-purchase {margin-inline-end:24px}
+}

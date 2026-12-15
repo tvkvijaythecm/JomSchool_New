@@ -1,5 +1,8 @@
 // Supplement the shared Campus dictionaries. Values are Malay, then Tamil.
 const phrases = {
+  "Live chat": ["Sembang langsung", "நேரடி அரட்டை"],
+  "Sign out": ["Log keluar", "வெளியேறு"],
+  "Dashboard": ["Papan pemuka", "முகப்பு"],
   "Daily": ["Harian", "தினமும்"],
   "available": ["tersedia", "கிடைக்கும்"],
   "Review": ["Semak", "பரிசீலிக்கவும்"],
