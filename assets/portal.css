@@ -62,3 +62,65 @@ html:has(.portal-home,.portal-loading),body:has(.portal-home,.portal-loading) {
   }
   .portal-card .sticker {height:min(93%,65vw)}
 }
+
+.entry-language {
+  position:absolute;z-index:5;top:max(2dvh,env(safe-area-inset-top));
+  right:max(3vw,env(safe-area-inset-right));
+}
+.entry-language .language-control {display:block!important;width:auto!important}
+.entry-language .language-control svg {display:none}
+.entry-language #entry-language {
+  display:block!important;width:clamp(74px,22vw,165px)!important;max-width:none;
+  height:clamp(34px,5.4dvh,48px);padding:0 17px 0 6px!important;
+  font-size:clamp(11px,2.2vw,16px)!important;color:#303344;
+  border:1px solid #fff;border-radius:15px;background-color:#fffffff5;
+  background-position:right 4px center;background-size:11px;
+  box-shadow:0 3px 5px #7125570b;
+}
+.portal-home:not(.admin-home) .portal-logo {max-width:46vw}
+.sticker.localized {position:relative;container-type:inline-size}
+.sticker.localized strong {
+  position:absolute;left:4%;right:3%;top:72%;height:24%;display:grid;
+  place-items:center;border-radius:18% 13% 19% 16% / 65% 51% 60% 41%;
+  background:linear-gradient(115deg,#85004d,#e0004c 56%,#ff8300);
+  color:white;font-size:15cqw;font-weight:900;line-height:1;
+  transform:rotate(-3deg) skewX(-9deg);text-shadow:0 2px 3px #73003060;
+}
+:lang(ta) .sticker.localized strong {font-size:13cqw}
+.portal-home:lang(ta) .portal-title h1 {font-size:min(4.8vw,3.3dvh,34px)}
+.portal-home:lang(ta) .portal-title p {font-size:min(3.25vw,1.72dvh,17px);max-width:85vw}
+.portal-home:lang(ta) .portal-card span:last-of-type {font-size:min(3.2vw,1.62dvh,17px);line-height:1.35;overflow-wrap:anywhere}
+.portal-home:lang(ta) .portal-card .sticker {height:min(80%,54vw)}
+.pw-entry:lang(ta) form .pw-register {font-size:clamp(12px,3.2vw,18px)!important}
+.pw-entry:lang(ta) .pw-options {justify-content:center}
+@media(max-width:849px),(max-height:559px){
+  .pw-entry:has(.entry-language) .pw-brand {max-width:45vw}
+  .pw-entry:lang(ms) h1 {font-size:min(4.5vw,5cqh)}
+}
+@media(min-aspect-ratio:4/5){
+  .portal-home:lang(ta) .portal-card .sticker {height:min(36dvh,32vw)}
+  .portal-home:lang(ta) .portal-card span:last-of-type {font-size:min(1.45vw,2.2dvh,18px)}
+}
+@media(max-height:480px){
+  .pw-entry .entry-language {top:3px;right:4px}
+  .pw-entry .entry-language #entry-language {width:88px!important;font-size:11px!important;height:29px}
+}
+@media(max-width:400px){
+  .entry-language {right:max(1.5vw,env(safe-area-inset-right))}
+  .portal-home:not(.admin-home) .portal-logo {max-width:45vw}
+}
+@media(min-width:850px) and (min-height:560px){
+  .pw-entry .entry-language {right:1vw;top:1dvh}
+  .pw-entry .entry-language #entry-language {height:min(5dvh,38px)}
+}
+.entry-language #entry-language {min-height:0}
+.chrome-actions:is([data-role="parent"],[data-role="merchant"]) .language-control {display:flex}
+@media(max-width:849px){
+  .chrome-actions:is([data-role="parent"],[data-role="merchant"]) #portal-language {
+    min-width:0;width:96px;font-size:13px;padding:3px 22px 3px 8px;
+  }
+  .chrome-actions:is([data-role="parent"],[data-role="merchant"]) .language-control::after {right:5px}
+}
+@media(min-width:850px){
+  .pw-entry:lang(ta) header h1,.pw-entry:lang(ms) header h1 {font-size:min(2.25vw,4dvh)}
+}
