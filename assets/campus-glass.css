@@ -997,14 +997,21 @@ dialog, input, select, textarea, button { color-scheme: only light; }
 .parent-overview-children .section-title { flex-wrap: wrap; gap: 8px; }
 .parent-overview-children .child-grid {
   gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(200px,
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(244px,
     calc((100% - 14px) / 2))), 1fr));
 }
 .parent-overview-children .child-card {
+  container-type: inline-size;
+  aspect-ratio: 1;
+  grid-template-rows: auto auto auto auto;
+  align-content: space-between;
   min-width: 0;
-  padding: clamp(10px, 1.2vw, 16px);
-  gap: 10px;
+  padding: 8px;
+  gap: 4px;
 }
+.parent-overview-children .tabung-child-balance { margin: 0; }
+.parent-overview-children .tabung-figure > strong { overflow-wrap: normal; }
+.parent-overview-children .tabung-figure .button { overflow-wrap: normal; }
 .parent-overview-children .child-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1013,8 +1020,40 @@ dialog, input, select, textarea, button { color-scheme: only light; }
 .parent-overview-children .child-actions .button { flex: 1 1 auto; }
 .parent-overview-children .child-qr-preview { width: 66px; }
 
+@container (width < 335px) {
+  .parent-overview-children .child-head h3 { line-height: 1.1; }
+  .parent-overview-children .child-head p { font-size: 11px; line-height: 1.15; margin: 2px 0 0; }
+  .parent-overview-children .child-head .avatar { width: 30px; height: 30px; }
+  .parent-overview-children .tabung-hero { padding: 4px 8px; border-radius: 14px; }
+  .parent-overview-children .child-wallet-panel { gap: 2px 6px; }
+  .parent-overview-children .child-wallet-panel .tabung-figure { display: contents; }
+  .parent-overview-children .child-wallet-panel .daily-spending {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.15;
+  }
+  .parent-overview-children .tabung-figure { gap: 2px; line-height: 1.1; }
+  .parent-overview-children .child-wallet-panel .tabung-figure > span { grid-area: 1 / 1; }
+  .parent-overview-children .child-wallet-panel .tabung-figure > strong { grid-area: 2 / 1; }
+  .parent-overview-children .tabung-figure > strong { font-size: 17px; }
+  .parent-overview-children .child-qr-preview { grid-area: 1 / 2 / 3; width: 48px; min-height: 44px; padding: 3px; }
+  .parent-overview-children .child-qr-caption { font-size: 10px; gap: 2px; }
+  .parent-overview-children .child-qr-caption svg { width: 15px; height: 15px; }
+  .parent-overview-children .tabung-child-balance { grid-template-columns: minmax(0, 1fr) 52px; }
+  .parent-overview-children .tabung-figure .button,
+  .parent-overview-children .child-actions .button {
+    min-height: 30px;
+    padding: 4px 6px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .parent-overview-children .tabung-figure .button { margin-top: 1px; min-height: 26px; }
+  .parent-overview-children .child-actions .button svg { display: none; }
+}
+
 @media (width >= 1160px) {
-  .parent-overview-grid { grid-template-columns: minmax(0, 54fr) minmax(414px, 46fr); }
+  .parent-overview-grid { grid-template-columns: minmax(0, 54fr) minmax(502px, 46fr); }
 }
 
 .wallet-guide-trigger {
