@@ -364,17 +364,34 @@ function walletGuide() {
       </ol>
     </div>`;
 }
-function mi(){return Y(v(`PARENT DASHBOARD`),v(`Hello, {0}!`,[D(k.parent.name)]),v(`Manage school spending and keep your children ready for the canteen.`))+`<div class="parent-overview-grid">${di()}
-    ${quickActions([
-      ["My wallet", "nav", "wallet", "wallet"],
-      ["Add child", "child", "plus"],
-      ["My children", "nav", "qr-code", "children"],
-      ["Activity", "nav", "receipt-text", "activity"]
-    ], walletGuide())}
+function mi() {
+  const columns = Math.min(4, Math.max(2, Math.ceil(k.children.length / 2)));
+  return Y(v("PARENT DASHBOARD"), v("Hello, {0}!", [D(k.parent.name)]),
+    v("Manage school spending and keep your children ready for the canteen.")) + `
+    <div class="parent-overview-grid" style="--child-columns: ${columns}">
+      <div class="parent-wallet-column">
+        ${di()}
+        ${quickActions([
+          ["My wallet", "nav", "wallet", "wallet"],
+          ["Add child", "child", "plus"],
+          ["My children", "nav", "qr-code", "children"],
+          ["Activity", "nav", "receipt-text", "activity"]
+        ], walletGuide())}
+      </div>
+      <section class="parent-overview-children" aria-labelledby="overview-children-title">
+        <div class="section-title">
+          <div><h2 id="overview-children-title">${v("My children")}</h2>
+            <p>${v("Manage QR cards and school spending balances.")}</p></div>
+          ${G(v("Add child"), "child", "plus", "outline")}
+        </div>
+        ${fi()}
+      </section>
     </div>
     ${tabungAlerts()}
-    <section><div class="section-title"><div><h2>${v(`My children`)}</h2><p>${v(`Manage QR cards and school spending balances.`)}</p></div>${G(v(`Add child`),`child`,`plus`,`outline`)}</div>${fi()}</section>
-    <section><div class="section-title"><h2>${v(`Recent activity`)}</h2>${G(v(`View all`),`nav`,`arrow-right`,`text`,`activity`)}</div>${pi(3)}</section>`}function hi(){let e=Bt(k,Vr);return Y(v(`MERCHANT DASHBOARD`),v(`Canteen Checkout`),v(`Scan a student’s QR card and record their food purchase.`),`<svg class="checkout-art" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><defs><linearGradient id="ca-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a2f"/><stop offset=".55" stop-color="#f0305f"/><stop offset="1" stop-color="#c8157f"/></linearGradient><linearGradient id="ca-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient><linearGradient id="ca-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a93"/><stop offset="1" stop-color="#e8205e"/></linearGradient></defs><ellipse cx="60" cy="98" rx="46" ry="4" fill="#e8205e" opacity=".14"/><rect x="18" y="40" width="84" height="54" rx="9" fill="#fff" fill-opacity=".72" stroke="url(#ca-g)" stroke-width="6"/><path d="M50 52c-5 0-8 5-8 10 0 4 2.6 7 6 7.6V84a2 2 0 0 0 4 0V69.6c3.4-.6 6-3.6 6-7.6 0-5-3-10-8-10z" fill="url(#ca-g)"/><path d="M64 52v12a6 6 0 0 0 4 5.6V84a2 2 0 0 0 4 0V69.6a6 6 0 0 0 4-5.6V52a1.6 1.6 0 0 0-3.2 0v10h-1.2V52a1.6 1.6 0 0 0-3.2 0v10h-1.2V52A1.6 1.6 0 0 0 64 52z" fill="url(#ca-g)"/><path d="M14 10a6 6 0 0 1 6-6h80a6 6 0 0 1 6 6v6H14z" fill="url(#ca-p)"/><path d="M8.0 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/><path d="M28.8 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-p)"/><path d="M49.6 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/><path d="M70.4 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-p)"/><path d="M91.2 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/></svg>`)+`${quickActions([
+    <section><div class="section-title"><h2>${v("Recent activity")}</h2>
+      ${G(v("View all"), "nav", "arrow-right", "text", "activity")}</div>${pi(3)}</section>`;
+}
+function hi(){let e=Bt(k,Vr);return Y(v(`MERCHANT DASHBOARD`),v(`Canteen Checkout`),v(`Scan a student’s QR card and record their food purchase.`),`<svg class="checkout-art" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><defs><linearGradient id="ca-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a2f"/><stop offset=".55" stop-color="#f0305f"/><stop offset="1" stop-color="#c8157f"/></linearGradient><linearGradient id="ca-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient><linearGradient id="ca-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a93"/><stop offset="1" stop-color="#e8205e"/></linearGradient></defs><ellipse cx="60" cy="98" rx="46" ry="4" fill="#e8205e" opacity=".14"/><rect x="18" y="40" width="84" height="54" rx="9" fill="#fff" fill-opacity=".72" stroke="url(#ca-g)" stroke-width="6"/><path d="M50 52c-5 0-8 5-8 10 0 4 2.6 7 6 7.6V84a2 2 0 0 0 4 0V69.6c3.4-.6 6-3.6 6-7.6 0-5-3-10-8-10z" fill="url(#ca-g)"/><path d="M64 52v12a6 6 0 0 0 4 5.6V84a2 2 0 0 0 4 0V69.6a6 6 0 0 0 4-5.6V52a1.6 1.6 0 0 0-3.2 0v10h-1.2V52a1.6 1.6 0 0 0-3.2 0v10h-1.2V52A1.6 1.6 0 0 0 64 52z" fill="url(#ca-g)"/><path d="M14 10a6 6 0 0 1 6-6h80a6 6 0 0 1 6 6v6H14z" fill="url(#ca-p)"/><path d="M8.0 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/><path d="M28.8 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-p)"/><path d="M49.6 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/><path d="M70.4 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-p)"/><path d="M91.2 14h20.8v16a10.4 10.4 0 0 1-20.8 0z" fill="url(#ca-o)"/></svg>`)+`${quickActions([
       ["Scan QR", "nav", "scan-qr", "scan"],
       ["Sales records", "nav", "receipt-text", "records"],
       ["Settings", "nav", "tab-settings", "settings"],

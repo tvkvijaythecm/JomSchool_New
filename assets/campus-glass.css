@@ -986,12 +986,35 @@ dialog, input, select, textarea, button { color-scheme: only light; }
   box-shadow: var(--raised-shadow);
 }
 
-.parent-overview-grid { display: grid; gap: 18px; align-items: start; }
+.parent-overview-grid, .parent-wallet-column {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+}
 .parent-overview-grid .wallet-card { height: auto; }
 .parent-overview-grid .campus-shortcuts { margin: 0; }
+.parent-overview-children { min-width: 0; }
+.parent-overview-children .section-title { flex-wrap: wrap; gap: 8px; }
+.parent-overview-children .child-grid {
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(200px,
+    calc((100% + 14px) / var(--child-columns) - 14px))), 1fr));
+}
+.parent-overview-children .child-card {
+  min-width: 0;
+  padding: clamp(10px, 1.2vw, 16px);
+  gap: 10px;
+}
+.parent-overview-children .child-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.parent-overview-children .child-actions .button { flex: 1 1 auto; }
+.parent-overview-children .child-qr-preview { width: 66px; }
 
-@media (width >= 1200px) {
-  .parent-overview-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+@media (width >= 1160px) {
+  .parent-overview-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 }
 
 .wallet-guide-trigger {
