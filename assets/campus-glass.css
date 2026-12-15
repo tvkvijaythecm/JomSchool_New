@@ -1513,11 +1513,15 @@ dialog .parent-onboarding :is(.form-control,.parent-profile-details) {
 }
 .pw-entry header { position:relative; isolation:isolate; }
 .pw-entry header::before {
-  content:"";position:absolute;inset:40% 0 0;z-index:-1;
-  background:radial-gradient(circle at 19% 55%,#ffd4ec 29%,transparent 29.5%),
-    radial-gradient(circle at 52% 62%,#ffe0f1 36%,transparent 36.5%),
-    radial-gradient(circle at 84% 58%,#ffd4ec 27%,transparent 27.5%);
-  mask-image:linear-gradient(black 48%,transparent);
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 24% 49% at 25% 52%, #ffd4ec 95%, transparent 100%),
+    radial-gradient(ellipse 27% 43% at 50% 56%, #ffe0f1 95%, transparent 100%),
+    radial-gradient(ellipse 24% 48% at 75% 55%, #ffd4ec 95%, transparent 100%);
+  mask-image: linear-gradient(black 48%, transparent);
 }
 .pw-brand,.pw-family { display:block;margin:auto;height:auto; }
 .pw-brand { width:56%; }
