@@ -743,7 +743,9 @@ function endPortalSession() {
   R = "";
   Vr = "";
   J(null);
-  document.querySelector("#login-email")?.focus();
+  if (portalRole() !== "parent" || matchMedia("(pointer: fine)").matches) {
+    document.querySelector("#login-email")?.focus({preventScroll:true});
+  }
 }
 
 function caLoad(){try{return JSON.parse(localStorage.getItem(CA))||{}}catch{return{}}}
@@ -801,23 +803,52 @@ const browserTheme = document.querySelector('meta[name="theme-color"]');
 const parentPink = browserTheme.content;
 function fitParentLogin() {
   const screen = document.querySelector(".pw-entry") || (I.open && I.dataset.presentation==="parent-chat" ? I : null);
+  if (!screen) return;
   const viewport = window.visualViewport;
-  if (!screen || !viewport) return;
-  screen.style.setProperty("--login-height", viewport.height + "px");
-  screen.style.setProperty("--login-top", viewport.offsetTop + "px");
+  // The keyboard can shrink and pan the visual viewport without resizing the page.
+  const height = Math.min(window.innerHeight, viewport?.height || window.innerHeight);
+  const top = Math.max(0, Math.min(viewport?.offsetTop || 0, window.innerHeight - height));
+  screen.style.setProperty("--login-height", height + "px");
+  screen.style.setProperty("--login-top", top + "px");
 }
-window.visualViewport?.addEventListener("resize", fitParentLogin);
-window.visualViewport?.addEventListener("scroll", fitParentLogin);
-document.addEventListener("gesturestart", event => {
-  if (event.target.closest?.(".pw-entry,.portal-home,.portal-loading")) event.preventDefault();
-}, {passive:false});
+let loginFrame;
+function scheduleLoginFit() {
+  if (loginFrame) return;
+  loginFrame = requestAnimationFrame(() => {
+    loginFrame = null;
+    fitParentLogin();
+  });
+}
+window.visualViewport?.addEventListener("resize", scheduleLoginFit);
+window.visualViewport?.addEventListener("scroll", scheduleLoginFit);
+window.addEventListener("resize", scheduleLoginFit);
+window.addEventListener("pageshow", scheduleLoginFit);
+function preventEntryZoom(event) {
+  if (event.target.closest?.(".pw-entry,.portal-home,.portal-loading") ||
+      (!I.open && F.querySelector(".parent-login"))) event.preventDefault();
+}
+document.addEventListener("gesturestart", preventEntryZoom, {passive:false});
+document.addEventListener("gesturechange", preventEntryZoom, {passive:false});
+
+function renderEntry() {
+  F.innerHTML = ki();
+  oi();
+  const login = F.querySelector(".parent-login");
+  // Only the login surface should capture swipes. Registration is a separate dialog.
+  login?.addEventListener("touchmove", event => {
+    if (event.cancelable) event.preventDefault();
+  }, {passive:false});
+  login?.addEventListener("focusin", scheduleLoginFit);
+  login?.addEventListener("focusout", scheduleLoginFit);
+  fitParentLogin();
+}
 
 function portalLogin(role){
   const parent = role === "parent", admin = role === "admin";
   const loginText = (key, original) => admin ? original : v(key);
   const outline = paths => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
   const user = '<circle cx="10" cy="7" r="4"/><path d="M2 21v-2a8 5 0 0 1 16 0v2Z"/>';
-  return `<main class="pw-entry" lang="${admin ? "ms" : g}">
+  return `<main class="pw-entry${parent ? " parent-login" : ""}" lang="${admin ? "ms" : g}">
     ${admin ? "" : entryLanguage()}
     <header>
       <img class="pw-brand" src="/assets/campus-logo-clear.webp" alt="JomKumpul Campus">
@@ -939,7 +970,10 @@ function X(){
   browserTheme.content = parentScreen ? parentPink : "#ffffff";
   const viewport = parentScreen ? normalViewport + ", maximum-scale=1, user-scalable=no" : normalViewport;
   if (loginViewport.content !== viewport) loginViewport.content = viewport;
-  if(ii.disconnect(),F.classList.toggle(`entry-shell`,!L),!L){F.innerHTML=ki(),oi();fitParentLogin();return}let e={overview:mi,wallet:()=>Y(v(`PARENT PORTAL`),v(`Wallet`),v(`Buy Jomkumpul points and review your wallet transactions.`))+`<div class="wallet-page">${di()}</div>${walletActivity()}`,children:()=>Y(v(`PARENT PORTAL`),v(`Children`),v(`Create a static school QR card for each child.`),G(v("Manage children"), "manage-children", "users-round"))+fi()+Zt(k,!1),activity:parentActivity,checkout:hi,scan:scanPage,settings:gi,records:_i,settlements:vi,dashboard:Mi,accounts:Ni,transactions:Fi,messages:Ii},t=v(P[L]),[n,r,i]=K[L],a=L===`merchant`?[[`checkout`,`tab-checkout`,`Checkout`],[`records`,`tab-sales`,`Sales`],[`scan`,`tab-scan`,`Scan QR`],[`settings`,`tab-settings`,`Setting`],[`messages`,`headset`,`Support`]]:L==="parent"?[r,i,n,$r,K.parent[3]]:[r,i,n,$r];F.innerHTML=`<div class="workspace app-shell role-${L} page-${B}">
+  ii.disconnect();
+  F.classList.toggle("entry-shell", !L);
+  if (!L) return renderEntry();
+  let e={overview:mi,wallet:()=>Y(v(`PARENT PORTAL`),v(`Wallet`),v(`Buy Jomkumpul points and review your wallet transactions.`))+`<div class="wallet-page">${di()}</div>${walletActivity()}`,children:()=>Y(v(`PARENT PORTAL`),v(`Children`),v(`Create a static school QR card for each child.`),G(v("Manage children"), "manage-children", "users-round"))+fi()+Zt(k,!1),activity:parentActivity,checkout:hi,scan:scanPage,settings:gi,records:_i,settlements:vi,dashboard:Mi,accounts:Ni,transactions:Fi,messages:Ii},t=v(P[L]),[n,r,i]=K[L],a=L===`merchant`?[[`checkout`,`tab-checkout`,`Checkout`],[`records`,`tab-sales`,`Sales`],[`scan`,`tab-scan`,`Scan QR`],[`settings`,`tab-settings`,`Setting`],[`messages`,`headset`,`Support`]]:L==="parent"?[r,i,n,$r,K.parent[3]]:[r,i,n,$r];F.innerHTML=`<div class="workspace app-shell role-${L} page-${B}">
     <aside class="app-sidebar" aria-label="${t}">
       <a class="brand sidebar-brand" href="#" data-action="home">${Zr}</a>
       <p class="sidebar-role">${v(`{0} PORTAL`,[t.toUpperCase()])}</p>
