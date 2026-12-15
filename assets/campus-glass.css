@@ -992,7 +992,11 @@ dialog, input, select, textarea, button { color-scheme: only light; }
   align-items: start;
 }
 .parent-overview-grid .wallet-card { height: auto; max-width: none; }
-.parent-overview-grid .campus-shortcuts { margin: 0; }
+.parent-overview-grid .campus-shortcuts {
+  margin: 0;
+  background: linear-gradient(145deg, #fff6f9, #fce8ef);
+  border-color: #f3d7e2;
+}
 .parent-overview-children { min-width: 0; }
 .parent-overview-children .section-title { flex-wrap: wrap; gap: 8px; }
 .parent-overview-children .child-grid {
