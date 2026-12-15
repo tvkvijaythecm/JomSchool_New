@@ -1495,3 +1495,62 @@ dialog .parent-onboarding :is(.form-control,.parent-profile-details) {
   cursor: pointer;
 }
 .registration-password svg { width: 22px; height: 22px; }
+
+/* Parent entry */
+.pw-entry {
+  min-height: 100dvh;
+  padding: 20px 0 14px;
+  display: grid;
+  place-content: center;
+  grid-template-columns: min(100%, 470px);
+  text-align: center;
+  color: #101939;
+  background:
+    radial-gradient(ellipse 70% 12% at 35% 111%, #ff69af 99%, transparent 100%),
+    radial-gradient(ellipse 95% 20% at 92% 116%, #ff93ca 99%, transparent 100%),
+    radial-gradient(ellipse at 50% 25%,white,transparent 60%),
+    linear-gradient(155deg,#ffd1eb,#fff4fb 35%,#ffc5e3 52%,#fff7fb 84%,#ffbadc);
+}
+.pw-entry header { position:relative; isolation:isolate; }
+.pw-entry header::before {
+  content:"";position:absolute;inset:40% 0 0;z-index:-1;
+  background:radial-gradient(circle at 19% 55%,#ffd4ec 29%,transparent 29.5%),
+    radial-gradient(circle at 52% 62%,#ffe0f1 36%,transparent 36.5%),
+    radial-gradient(circle at 84% 58%,#ffd4ec 27%,transparent 27.5%);
+  mask-image:linear-gradient(black 48%,transparent);
+}
+.pw-brand,.pw-family { display:block;margin:auto;height:auto; }
+.pw-brand { width:56%; }
+.pw-entry h1 { color:inherit; font-size:clamp(18px,5.4vw,26px);font-weight:800;letter-spacing:-.04em;margin:0; }
+.pw-entry h1::before,.pw-entry h1::after { content:"✦";color:#fd1577;margin:0 8px;font-size:.8em; }
+.pw-family { width:92%;margin-top:-4%;clip-path:polygon(0 0,42% 0,43% 30%,47% 39%,60% 39%,66% 35%,100% 35%,100% 99%,0 99%); }
+.pw-entry section { width:90%;margin:auto;position:relative; }
+.pw-entry #login-form {
+  background:#fffffffa;border-radius:32px;padding:6% 7%;gap:10px;
+  box-shadow:0 16px 36px #ac186423;
+}
+.pw-entry h2 { font-size:32px;letter-spacing:-.04em;font-weight:800;margin:0;color:inherit; }
+.pw-entry h2+p { margin:-6px 0 10px;color:#59627e;font-size:14px; }
+.pw-entry button { background:none;border:0;color:inherit;cursor:pointer;padding:0; }
+.pw-input,.pw-options,.pw-options label,.pw-or,.pw-entry form button { display:flex;align-items:center;justify-content:center;gap:9px; }
+.pw-input { border:1px solid #d1d6e3;border-radius:12px;padding-left:12px;color:#303652; }
+.pw-input:focus-within { border-color:#ec1969;box-shadow:0 0 0 3px #ffdeeb; }
+.pw-entry svg { width:22px;height:22px;flex:none; }
+.pw-entry .pw-input input { flex:1;min-width:0;width:0;height:44px;padding:0;font-size:16px;border:none;outline:none;background:transparent;box-shadow:none; }
+.pw-input button { width:44px;height:44px; }
+.pw-options { justify-content:space-between;flex-wrap:wrap;font-size:13px;gap:4px; }
+.pw-options label { margin:0;cursor:pointer;font-size:inherit; }
+.pw-options input { width:17px;height:17px;accent-color:#de0060;margin:0; }
+.pw-options button { color:#cd0055;min-height:34px; }
+.pw-entry .error:empty { display:none; }
+.pw-entry form .pw-go,.pw-entry form .pw-register { min-height:48px;border-radius:99px;font-weight:750;font-size:17px; }
+.pw-entry form .pw-go { background:linear-gradient(115deg,#ff5996,#f40c69,#cd0060);color:white;box-shadow:0 6px 14px #eb137831; }
+.pw-entry form .pw-register { border:1.5px solid #ff106b; }
+.pw-register svg { color:#f50965; }
+.pw-or { color:#59627e; }
+.pw-or::before,.pw-or::after { content:"";height:1px;background:#dce0eb;flex:1; }
+.pw-entry section>a { display:inline-block;color:#71214a;font-size:13px;margin-top:16px; }
+@media(min-width:850px) {
+  .pw-entry { grid-template-columns:min(48vw,580px) min(46vw,480px);align-items:center;gap:3vw; }
+  .pw-entry #login-form { padding:9%;gap:15px; }
+}
