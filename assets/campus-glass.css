@@ -1615,3 +1615,19 @@ dialog .parent-onboarding :is(.form-control,.parent-profile-details) {
   .pw-entry h1 { font-size:min(5.3vw,25px); }
   .pw-family { width:90%; margin-top:-3.5%; }
 }
+
+.wallet-tools {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin-bottom:14px;
+}
+.wallet-tools h2 { margin:0 auto 0 0; }
+.wallet-tools .form-select { width:auto; min-height:44px; border-radius:22px; }
+.wallet-tools .button { min-height:44px; padding-inline:14px; }
+@media (max-width:620px) {
+  .wallet-tools h2 { width:100%; }
+  .wallet-tools .form-select { flex:1 0 auto; }
+  .wallet-tools .button { padding-inline:10px; }
+}
