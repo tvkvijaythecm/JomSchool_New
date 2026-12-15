@@ -720,6 +720,21 @@ async function caCheck(e,t){
     return "parent";
   }
   if(Object.hasOwn(CDEMO,e)&&t.trim().toLowerCase()===CDEMOPW){let n=CDEMO[e];if(n===`parent`&&parent.id&&parent.id!==`demo-parent`)throw Error(v("Email or password is incorrect."));return await caDemo(n),n}let n=caLoad();let r=n[e];if(!r){let n=k.parent.id&&k.parent.email?.toLowerCase()===e?`parent`:z?.email?.toLowerCase()===e?`merchant`:``;if(n&&t.length>=8)return await caSet(e,n,t),n;throw Error(v(`Email or password is incorrect.`))}if(await caHash(t,r.salt)!==r.hash||!bi(r.role))throw Error(v(`Email or password is incorrect.`));return r.role}
+const loginViewport = document.querySelector('meta[name="viewport"]');
+const normalViewport = loginViewport.content;
+function fitParentLogin() {
+  const screen = document.querySelector(".pw-entry");
+  const viewport = window.visualViewport;
+  if (!screen || !viewport) return;
+  screen.style.setProperty("--login-height", viewport.height + "px");
+  screen.style.setProperty("--login-top", viewport.offsetTop + "px");
+}
+window.visualViewport?.addEventListener("resize", fitParentLogin);
+window.visualViewport?.addEventListener("scroll", fitParentLogin);
+document.addEventListener("gesturestart", event => {
+  if (event.target.closest?.(".pw-entry")) event.preventDefault();
+}, {passive:false});
+
 function parentLogin(){
   const outline = paths => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
   const user = '<circle cx="10" cy="7" r="4"/><path d="M2 21v-2a8 5 0 0 1 16 0v2Z"/>';
@@ -824,7 +839,11 @@ function ki(){if(Br)return`<main class="splash">${Zr}<span class="spinner-border
     </div>`}function Li({resetScroll:e=!1}={}){if(!L)return;zr=Rt();let t=Wt(L,zr);if(B===`messages`){H??=t.findLast(e=>e.to===L&&!e.read)?.from??Ut(L)[0];let n=t.filter(e=>e.from===H||e.to===H);document.hidden||Kt(n,L),F.querySelector(`#thread-title`).textContent=v(P[H]);let r=F.querySelector(`.message-thread`),i=r.scrollHeight-r.scrollTop-r.clientHeight<32;r.innerHTML=qt(n,L),(e||i)&&(r.scrollTop=r.scrollHeight);for(let e of F.querySelectorAll(`.message-peer`)){let n=e.dataset.id;e.setAttribute(`aria-pressed`,String(H===n));let r=t.filter(e=>e.from===n&&e.to===L&&!e.read).length;Ri(e.querySelector(`[data-peer-unread]`),r)}}let n=t.filter(e=>e.to===L&&!e.read).length;F.querySelectorAll(`[data-message-unread]`).forEach(e=>Ri(e,n)),F.querySelector(`#message-unread-label`).textContent=n?v(`{0} unread`,[n]):v(`No unread messages`)}function Ri(e,t){e.hidden=t===0,e.textContent=t>99?`99+`:String(t)}function zi([e,t,n],r=!1){return`<button type="button" class="nav-button${B===e?` active`:``}${r&&e===(L===`merchant`?`scan`:K[L][0][0])?` dock-home`:``}" data-action="nav" data-id="${e}" ${B===e?`aria-current="page"`:``} ${r&&e===`messages`?`aria-describedby="message-unread-label"`:``}>
     <span class="nav-icon">${W(t)}</span><span class="nav-text">${v(n)}</span>
     ${r&&e===`messages`?`<span class="message-badge" data-message-unread aria-hidden="true" hidden></span>`:``}
-  </button>`}function X(){if(ii.disconnect(),F.classList.toggle(`entry-shell`,!L),!L){F.innerHTML=ki(),oi();return}let e={overview:mi,wallet:()=>Y(v(`PARENT PORTAL`),v(`My wallet`),v(`Buy Jomkumpul points and review your wallet transactions.`))+`<div class="wallet-page">${di()}</div>${walletActivity()}`,children:()=>Y(v(`PARENT PORTAL`),v(`My children`),v(`Create a static school QR card for each child.`),G(v("Manage children"), "manage-children", "users-round"))+fi()+Zt(k,!1),activity:parentActivity,checkout:hi,scan:scanPage,settings:gi,records:_i,settlements:vi,dashboard:Mi,accounts:Ni,transactions:Fi,messages:Ii},t=v(P[L]),[n,r,i]=K[L],a=L===`merchant`?[[`checkout`,`tab-checkout`,`Checkout`],[`records`,`tab-sales`,`Sales`],[`scan`,`tab-scan`,`Scan QR`],[`settings`,`tab-settings`,`Setting`],[`messages`,`headset`,`Support`]]:[r,i,n,$r];F.innerHTML=`<div class="workspace app-shell role-${L} page-${B}">
+  </button>`}function X(){
+  const parentScreen = !L && new URLSearchParams(location.search).get("portal") !== "staff";
+  const viewport = parentScreen ? normalViewport + ", maximum-scale=1, user-scalable=no" : normalViewport;
+  if (loginViewport.content !== viewport) loginViewport.content = viewport;
+  if(ii.disconnect(),F.classList.toggle(`entry-shell`,!L),!L){F.innerHTML=ki(),oi();fitParentLogin();return}let e={overview:mi,wallet:()=>Y(v(`PARENT PORTAL`),v(`My wallet`),v(`Buy Jomkumpul points and review your wallet transactions.`))+`<div class="wallet-page">${di()}</div>${walletActivity()}`,children:()=>Y(v(`PARENT PORTAL`),v(`My children`),v(`Create a static school QR card for each child.`),G(v("Manage children"), "manage-children", "users-round"))+fi()+Zt(k,!1),activity:parentActivity,checkout:hi,scan:scanPage,settings:gi,records:_i,settlements:vi,dashboard:Mi,accounts:Ni,transactions:Fi,messages:Ii},t=v(P[L]),[n,r,i]=K[L],a=L===`merchant`?[[`checkout`,`tab-checkout`,`Checkout`],[`records`,`tab-sales`,`Sales`],[`scan`,`tab-scan`,`Scan QR`],[`settings`,`tab-settings`,`Setting`],[`messages`,`headset`,`Support`]]:[r,i,n,$r];F.innerHTML=`<div class="workspace app-shell role-${L} page-${B}">
     <aside class="app-sidebar" aria-label="${t}">
       <a class="brand sidebar-brand" href="#" data-action="home">${Zr}</a>
       <p class="sidebar-role">${v(`{0} PORTAL`,[t.toUpperCase()])}</p>

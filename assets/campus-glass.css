@@ -1631,3 +1631,70 @@ dialog .parent-onboarding :is(.form-control,.parent-profile-details) {
   .wallet-tools .form-select { flex:1 0 auto; }
   .wallet-tools .button { padding-inline:10px; }
 }
+
+/* Keep the parent entry screen inside the visible area, including iOS safe areas. */
+html:has(.pw-entry), body:has(.pw-entry) {
+  overflow:hidden;
+  overscroll-behavior:none;
+  height:100%;
+}
+.pw-entry {
+  position:fixed;
+  inset:0 0 auto;
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+  touch-action:none;
+  overscroll-behavior:none;
+  -webkit-text-size-adjust:100%;
+  container:login / size;
+}
+.pw-entry #login-form .pw-input input { font-size:max(16px,calc(1.32 * var(--unit, 0px))) !important; }
+@media (width < 850px), (height < 560px) {
+  .pw-entry {
+    top:var(--login-top,0px);
+    height:var(--login-height,100dvh);
+    padding:max(5px,env(safe-area-inset-top)) 0 max(5px,env(safe-area-inset-bottom));
+    grid-template-columns:min(100%,470px);
+    grid-template-rows:minmax(0,1fr) auto;
+    gap:0;
+    align-content:stretch;
+  }
+  .pw-entry header {
+    container-type:size;
+    align-self:stretch;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+  }
+  .pw-entry .pw-brand { width:min(56%,61cqh); margin:0; }
+  .pw-entry h1 { font-size:min(5.3vw,25px,6cqh); margin:0; }
+  .pw-entry .pw-family { width:min(90%,104cqh); margin:-3cqh auto 0; }
+  .pw-entry section { width:91%; }
+  .pw-entry section>a { position:static; margin-top:8px; }
+  .pw-entry #login-form { padding:clamp(10px,2.4cqh,24px) 6%;gap:clamp(5px,1.1cqh,10px); }
+  .pw-entry h2 { font-size:clamp(24px,4cqh,32px);line-height:1.12; }
+  .pw-entry h2+p { margin:0 0 4px; font-size:13px; }
+  .pw-options { font-size:12px; }
+  .pw-entry #login-form .pw-options button { font-size:12px!important; }
+  .pw-entry form .pw-go,.pw-entry form .pw-register { min-height:44px; }
+}
+@container login (height < 520px) {
+  .pw-entry header,.pw-entry h2+p { display:none; }
+  .pw-entry section { grid-row:1 / -1;align-self:center; }
+  .pw-entry #login-form { padding:10px 5%; gap:5px; }
+}
+@container login (height < 370px) {
+  .pw-entry h2,.pw-entry .pw-or { display:none; }
+  .pw-entry #login-form { border-radius:18px; }
+}
+@container login (height < 310px) {
+  .pw-entry .pw-register,.pw-entry section>a { display:none !important; }
+  .pw-entry #login-form { padding-block:5px;gap:3px; }
+}
+@container login (height < 235px) {
+  .pw-entry .pw-options { display:none; }
+  .pw-entry #login-form .pw-input input,.pw-entry .pw-input button { height:34px; }
+  .pw-entry #login-form .pw-go { min-height:34px; }
+}
