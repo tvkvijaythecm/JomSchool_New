@@ -1634,6 +1634,7 @@ dialog .parent-onboarding :is(.form-control,.parent-profile-details) {
 
 /* Keep the parent entry screen inside the visible area, including iOS safe areas. */
 html:has(.pw-entry), body:has(.pw-entry) {
+  background:#ffd1eb !important;
   overflow:hidden;
   overscroll-behavior:none;
   height:100%;

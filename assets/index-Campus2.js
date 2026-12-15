@@ -722,6 +722,8 @@ async function caCheck(e,t){
   if(Object.hasOwn(CDEMO,e)&&t.trim().toLowerCase()===CDEMOPW){let n=CDEMO[e];if(n===`parent`&&parent.id&&parent.id!==`demo-parent`)throw Error(v("Email or password is incorrect."));return await caDemo(n),n}let n=caLoad();let r=n[e];if(!r){let n=k.parent.id&&k.parent.email?.toLowerCase()===e?`parent`:z?.email?.toLowerCase()===e?`merchant`:``;if(n&&t.length>=8)return await caSet(e,n,t),n;throw Error(v(`Email or password is incorrect.`))}if(await caHash(t,r.salt)!==r.hash||!bi(r.role))throw Error(v(`Email or password is incorrect.`));return r.role}
 const loginViewport = document.querySelector('meta[name="viewport"]');
 const normalViewport = loginViewport.content;
+const browserTheme = document.querySelector('meta[name="theme-color"]');
+const parentPink = browserTheme.content;
 function fitParentLogin() {
   const screen = document.querySelector(".pw-entry");
   const viewport = window.visualViewport;
@@ -841,6 +843,7 @@ function ki(){if(Br)return`<main class="splash">${Zr}<span class="spinner-border
     ${r&&e===`messages`?`<span class="message-badge" data-message-unread aria-hidden="true" hidden></span>`:``}
   </button>`}function X(){
   const parentScreen = !L && new URLSearchParams(location.search).get("portal") !== "staff";
+  browserTheme.content = parentScreen ? parentPink : "#ffffff";
   const viewport = parentScreen ? normalViewport + ", maximum-scale=1, user-scalable=no" : normalViewport;
   if (loginViewport.content !== viewport) loginViewport.content = viewport;
   if(ii.disconnect(),F.classList.toggle(`entry-shell`,!L),!L){F.innerHTML=ki(),oi();fitParentLogin();return}let e={overview:mi,wallet:()=>Y(v(`PARENT PORTAL`),v(`My wallet`),v(`Buy Jomkumpul points and review your wallet transactions.`))+`<div class="wallet-page">${di()}</div>${walletActivity()}`,children:()=>Y(v(`PARENT PORTAL`),v(`My children`),v(`Create a static school QR card for each child.`),G(v("Manage children"), "manage-children", "users-round"))+fi()+Zt(k,!1),activity:parentActivity,checkout:hi,scan:scanPage,settings:gi,records:_i,settlements:vi,dashboard:Mi,accounts:Ni,transactions:Fi,messages:Ii},t=v(P[L]),[n,r,i]=K[L],a=L===`merchant`?[[`checkout`,`tab-checkout`,`Checkout`],[`records`,`tab-sales`,`Sales`],[`scan`,`tab-scan`,`Scan QR`],[`settings`,`tab-settings`,`Setting`],[`messages`,`headset`,`Support`]]:[r,i,n,$r];F.innerHTML=`<div class="workspace app-shell role-${L} page-${B}">
