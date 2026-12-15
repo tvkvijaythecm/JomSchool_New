@@ -1558,9 +1558,9 @@ dialog .parent-onboarding :is(.form-control,.parent-profile-details) {
   .pw-entry {
     --unit: min(1vw, 1.8dvh, 20px);
     background: url(parent-waves.svg) center/100% 100% no-repeat, radial-gradient(ellipse at 43% 38%, white, #fff5fb 55%, #ffd1ed);
-    grid-template-columns: min(52vw, 94dvh, 1040px) clamp(375px, calc(37.6 * var(--unit)), 752px);
+    grid-template-columns: repeat(2, clamp(375px, calc(37.6 * var(--unit)), 752px));
     align-items:center;
-    gap: 2vw;
+    gap: 6vw;
     padding: 20px 0 4vh;
   }
   .pw-entry header::before {
@@ -1569,9 +1569,10 @@ dialog .parent-onboarding :is(.form-control,.parent-profile-details) {
                 radial-gradient(ellipse 22% 38% at 77% 50%, #ffaeda 96%, transparent 100%);
     mask-image:none;
   }
-  .pw-brand { width:68%; }
-  .pw-family { width:98%; margin-top:-4%; }
-  .pw-entry h1 { font-size:calc(3 * var(--unit)); position:relative; }
+  .pw-entry header { align-self:stretch; display:flex; flex-direction:column; justify-content:space-between; }
+  .pw-brand { width:76%; margin:-1% auto 0; }
+  .pw-family { width:100%; margin:-6% auto 0; }
+  .pw-entry h1 { font-size:clamp(23px,calc(2.45 * var(--unit)),49px); position:relative; }
   .pw-entry h1::before,.pw-entry h1::after {
     content:"";display:inline-block;width:1em;height:1.3em;vertical-align:middle;margin:0 .32em;
     background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 60'%3E%3Cpath d='M28 6L43 26M6 23L33 37M17 54L31 50' stroke='%23ff0868' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E");
