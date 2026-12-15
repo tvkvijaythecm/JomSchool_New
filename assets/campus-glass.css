@@ -991,14 +991,14 @@ dialog, input, select, textarea, button { color-scheme: only light; }
   gap: 18px;
   align-items: start;
 }
-.parent-overview-grid .wallet-card { height: auto; }
+.parent-overview-grid .wallet-card { height: auto; max-width: none; }
 .parent-overview-grid .campus-shortcuts { margin: 0; }
 .parent-overview-children { min-width: 0; }
 .parent-overview-children .section-title { flex-wrap: wrap; gap: 8px; }
 .parent-overview-children .child-grid {
   gap: 14px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, max(200px,
-    calc((100% + 14px) / var(--child-columns) - 14px))), 1fr));
+    calc((100% - 14px) / 2))), 1fr));
 }
 .parent-overview-children .child-card {
   min-width: 0;
@@ -1014,7 +1014,7 @@ dialog, input, select, textarea, button { color-scheme: only light; }
 .parent-overview-children .child-qr-preview { width: 66px; }
 
 @media (width >= 1160px) {
-  .parent-overview-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .parent-overview-grid { grid-template-columns: minmax(0, 54fr) minmax(414px, 46fr); }
 }
 
 .wallet-guide-trigger {

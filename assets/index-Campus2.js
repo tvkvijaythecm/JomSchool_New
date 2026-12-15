@@ -365,10 +365,9 @@ function walletGuide() {
     </div>`;
 }
 function mi() {
-  const columns = Math.min(4, Math.max(2, Math.ceil(k.children.length / 2)));
   return Y(v("PARENT DASHBOARD"), v("Hello, {0}!", [D(k.parent.name)]),
     v("Manage school spending and keep your children ready for the canteen.")) + `
-    <div class="parent-overview-grid" style="--child-columns: ${columns}">
+    <div class="parent-overview-grid">
       <div class="parent-wallet-column">
         ${di()}
         ${quickActions([
