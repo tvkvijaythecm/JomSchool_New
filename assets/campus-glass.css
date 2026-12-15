@@ -1554,7 +1554,57 @@ dialog .parent-onboarding :is(.form-control,.parent-profile-details) {
 .pw-or { color:#59627e; }
 .pw-or::before,.pw-or::after { content:"";height:1px;background:#dce0eb;flex:1; }
 .pw-entry section>a { display:inline-block;color:#71214a;font-size:13px;margin-top:16px; }
-@media(min-width:850px) {
-  .pw-entry { grid-template-columns:min(48vw,580px) min(46vw,480px);align-items:center;gap:3vw; }
-  .pw-entry #login-form { padding:9%;gap:15px; }
+@media (min-width:850px) {
+  .pw-entry {
+    --unit: min(1vw, 1.8dvh, 20px);
+    background: url(parent-waves.svg) center/100% 100% no-repeat, radial-gradient(ellipse at 43% 38%, white, #fff5fb 55%, #ffd1ed);
+    grid-template-columns: min(52vw, 94dvh, 1040px) clamp(375px, calc(37.6 * var(--unit)), 752px);
+    align-items:center;
+    gap: 2vw;
+    padding: 20px 0 4vh;
+  }
+  .pw-entry header::before {
+    inset: 95% 0 -2%;
+    background: radial-gradient(ellipse 26% 39% at 26% 50%, #ffaeda 96%, transparent 100%),
+                radial-gradient(ellipse 22% 38% at 77% 50%, #ffaeda 96%, transparent 100%);
+    mask-image:none;
+  }
+  .pw-brand { width:68%; }
+  .pw-family { width:98%; margin-top:-4%; }
+  .pw-entry h1 { font-size:calc(3 * var(--unit)); position:relative; }
+  .pw-entry h1::before,.pw-entry h1::after {
+    content:"";display:inline-block;width:1em;height:1.3em;vertical-align:middle;margin:0 .32em;
+    background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 60'%3E%3Cpath d='M28 6L43 26M6 23L33 37M17 54L31 50' stroke='%23ff0868' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  .pw-entry h1::after { transform:scaleX(-1); }
+  .pw-entry section { width:100%;margin:0; }
+  .pw-entry section>a { position:absolute;top:100%;left:0;width:100%; }
+  .pw-entry #login-form {
+    padding:8%; gap:clamp(12px,calc(1.2 * var(--unit)),24px);
+    border-radius:clamp(30px,3vw,60px);
+    box-shadow:0 20px 55px #b5116936;
+  }
+  .pw-entry h2 { font-size:max(34px,calc(3.3 * var(--unit)));line-height:1.1; }
+  .pw-entry h2+p { font-size:max(15px,calc(1.5 * var(--unit)));margin:-2% 0 3%; }
+  .pw-input { border-radius:1.2vw;padding-inline:4% 2%;gap:1vw; }
+  .pw-entry .pw-input input,.pw-options,.pw-or { font-size:max(14px,calc(1.32 * var(--unit))); }
+  .pw-entry .pw-input input { height:max(46px,calc(4 * var(--unit))); }
+  .pw-options input { width:1.25em;height:1.25em; }
+  .pw-entry svg { width:max(23px,calc(2.2 * var(--unit)));height:auto; }
+  .pw-entry form .pw-go,.pw-entry form .pw-register {
+    min-height:max(48px,calc(4.3 * var(--unit)));
+    font-size:max(18px,calc(1.6 * var(--unit)));
+  }
+}
+@media (min-width:850px) {
+  .pw-entry h1 span { position:relative; }
+  .pw-entry h1 span::after {
+    content:"";position:absolute;top:105%;left:-12%;width:140%;height:48%;
+    border-top:.15em solid #ff9900;border-radius:50%;transform:rotate(2deg);
+  }
+  .pw-entry #login-form .pw-input input,
+  .pw-entry #login-form .pw-input input::placeholder,
+  .pw-entry #login-form .pw-options button,
+  .pw-entry #login-form .pw-options input { font-size:max(14px,calc(1.32 * var(--unit))) !important; }
+  .pw-entry .pw-input input::placeholder { color:#535f7b;opacity:1; }
 }

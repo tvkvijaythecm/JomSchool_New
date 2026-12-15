@@ -640,7 +640,7 @@ function parentLogin(){
   return `<main class="pw-entry" lang="ms">
     <header>
       <img class="pw-brand" src="/assets/campus-logo-clear.webp" alt="JomKumpul Campus">
-      <h1>Parenting Wallet System</h1>
+      <h1>Parenting <span>Wallet</span> System</h1>
       <img class="pw-family" src="/assets/JomKumpul%20Campus%20Family%20Celebration.png.png" alt="">
     </header>
     <section>
