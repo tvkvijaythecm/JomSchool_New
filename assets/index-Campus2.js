@@ -797,11 +797,23 @@ async function parentIdentificationImage(file) {
   } finally { bitmap.close(); }
 }
 
+const registrationLogo = '<img class="registration-logo" src="/assets/campus-logo-wordmark-clear.webp" alt="JomKumpul Campus">';
+function registrationPassword(name, label) {
+  return `<div class="registration-password">
+    <label for="register-${name}">${v(label)}</label>
+    <input class="form-control" id="register-${name}" name="${name}" type="password"
+      minlength="8" maxlength="20" required autocomplete="new-password">
+    <button type="button" data-action="toggle-registration-password" aria-controls="register-${name}"
+      aria-label="${v("Show password")}" aria-pressed="false">${W("eye")}</button>
+  </div>`;
+}
+
 function registrationScreen(step) {
   const draft = parentRegistration;
   draft.step = step;
-  const next = (title, label, content) => Z(v(title), `
+  const next = (title, label, content) => Z(v(title).replace("JK-Campus", "JK‑Campus"), `
     <form id="parent-onboarding-form" data-step="${step}" class="parent-onboarding">
+      ${step === "intro" ? "" : registrationLogo}
       ${content}
       ${Gi(step === "intro" ? v(label) + W("arrow-right") : v(label))}
     </form>`);
@@ -836,9 +848,9 @@ function registrationScreen(step) {
       ${Q(v("Mobile number"), "phone", "tel", `maxlength="25" value="${D(draft.phone ? "+" + draft.phone : "")}" autocomplete="tel"`)}`);
     case "password": return next("Create JK-Campus Account", "Next", `
       <p class="onboarding-step">${v("Step 2 of 2")}</p>
-      ${Q(v("Password"), "password", "password", 'minlength="8" maxlength="20" autocomplete="new-password"')}
+      ${registrationPassword("password", "Password")}
       <p>${v("Use 8–20 characters with a number and both uppercase and lowercase letters.")}</p>
-      ${Q(v("Confirm password"), "confirmation", "password", 'autocomplete="new-password"')}
+      ${registrationPassword("confirmation", "Confirm password")}
       ${back("Edit contact details")}`);
     case "confirm": return next("Confirm your details", "Confirm", `
       ${details([["Email", draft.email], ["Mobile number", "+" + draft.phone]])}
@@ -969,12 +981,12 @@ async function submitParentRegistration(step, values, form) {
       R = "parent";
       sessionStorage.setItem(Nr, "parent");
       J("parent", "overview");
-      return Z(v("Congratulations!"), `<p><strong>${D(k.parent.name)}</strong></p>
+      return Z(v("Congratulations!"), `<div class="parent-onboarding registration-success">${registrationLogo}<p><strong>${D(k.parent.name)}</strong></p>
         <p>${v("Your JK-Campus demo wallet is ready.")}</p><p><code>${D(k.parent.parentCode)}</code></p>
         <div class="form-actions">
           ${G(v("Add child"), "child", "plus", "primary")}
           ${G(v("Enter dashboard"), "close", "", "outline")}
-        </div>`);
+        </div></div>`);
     }
   }
 }
@@ -1064,7 +1076,16 @@ async function Xi(e){let t=zt(e),n=`${G(v(`Print`),`print-qr`,`printer`,`outline
     </li>`).join(``)}</ul>`:`<div class="order-empty">${W(`cart`)}<strong>${v(`Your order is empty`)}</strong><small>${v(`Add food, drinks or snacks to continue.`)}</small></div>`;{let t=e.reduce((e,t)=>e+t.quantity,0),n=document.querySelector(`#order-count`);n&&(n.textContent=t?t===1?v(`1 item`):v(`{0} items`,[t]):v(`No items added.`))}for(let t of document.querySelectorAll(`[data-order-total]`))t.textContent=T(ia(e));document.querySelector(`#order-submit`).disabled=Wr||!e.length||!Bt(k,Vr)}function sa(e){let t=(U.get(e.id)?.quantity??0)+1;if(t>99)throw Error(v(`You can add up to 99 of the same item in one order.`));U.set(e.id,{...e,quantity:t}),oa()}function ca(){A();for(let[e,t]of U){if(t.manual)continue;let n=k.canteenMenuEnabled&&k.canteenMenu.find(t=>t.id===e);n?U.set(e,{...n,quantity:t.quantity}):U.delete(e)}X()}function $(e){I.close(),X(),q(e)}document.addEventListener(`click`,async e=>{let t=e.target.closest(`[data-action]`);if(!t)return;e.preventDefault();let{action:n,id:r}=t.dataset;try{switch(n){case`home`:return J(L,K[L][0][0]);case`menu`:return Bi();case`highlights`:return Vi();case`set-highlight`:ce(r);for(let e of I.querySelectorAll(`.highlight-choice`))e.setAttribute(`aria-pressed`,String(e.dataset.id===re));return;case`copy-link`:{let e=I.querySelector(`#campus-share-link`),t=I.querySelector(`#share-status`);try{await navigator.clipboard.writeText(e.value),t.textContent=v(`Link copied.`)}catch{e.focus(),e.select(),t.textContent=v(`Copy the selected link.`)}return}case`native-share`:try{await navigator.share({title:`Jomkumpul Campus`,url:I.querySelector(`#campus-share-link`).value})}catch(e){e.name!==`AbortError`&&(I.querySelector(`#share-status`).textContent=v(`Copy the selected link.`))}return;case`install`:return Ui();case`native-install`:if(Yr){let e=Yr;Yr=void 0,I.close(),await e.prompt()}return;case`scroll-top`:return window.scrollTo({top:0,behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`instant`:`smooth`});case`entry-info`:return Z(v(`About Campus`),`<p>${v(`Demo access · registrations stay in this browser`)}</p><div class="sheet-actions">
           
           ${G(v(`Menu`),`menu`,`menu`,`outline`)}
-        </div>`,`sheet`);case "parent-onboarding-back":
+        </div>`,`sheet`);case "toggle-registration-password": {
+  const input = t.previousElementSibling;
+  const reveal = input.type === "password";
+  input.type = reveal ? "text" : "password";
+  t.setAttribute("aria-pressed", String(reveal));
+  t.setAttribute("aria-label", v(reveal ? "Hide password" : "Show password"));
+  t.innerHTML = W(reveal ? "eye-off" : "eye");
+  return;
+}
+case "parent-onboarding-back":
   if (L || !parentRegistration) return;
   return registrationScreen({password: "contact", confirm: "contact", "review-id": "capture", "confirm-pin": "pin"}[parentRegistration.step]);
 case "parent-whatsapp-code": {
