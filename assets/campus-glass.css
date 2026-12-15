@@ -1700,18 +1700,43 @@ html:has(.pw-entry), body:has(.pw-entry) {
   .pw-entry #login-form .pw-go { min-height:34px; }
 }
 
-/* Parent workspace uses the same bottom navigation at every width. */
+/* Keep the parent navigation in the shared desktop grid and mobile dock. */
 .workspace.app-shell.role-parent {
-  display:block;
-  background:none;
   --parent-bottom:calc(10px + env(safe-area-inset-bottom));
   --parent-accent:linear-gradient(145deg,#ff5262,#e7113d 52%,#ac073b);
 }
-.workspace.app-shell.role-parent .app-body {padding-bottom:calc(148px + var(--parent-bottom))}
-.role-parent .page-chrome .brand {display:flex}
+@media (width >= 992px) {
+  .role-parent .app-sidebar {
+    position:fixed;inset:0 auto 0 0;width:var(--sidebar-w);
+    overscroll-behavior:contain;
+  }
+  .role-parent .app-body {grid-column:2}
+  .role-parent .campus-footer .footer-card {padding-inline-end:72px}
+}
+@media (width < 992px) {
+  .workspace.app-shell.role-parent .app-body {padding-bottom:calc(148px + var(--parent-bottom))}
+}
 .role-parent .chrome-actions [data-action="logout"] {color:#bf123e}
+.role-parent .parent-profile-button {
+  display:grid;place-items:center;flex:none;
+  width:clamp(46px,5vw,58px);aspect-ratio:1;padding:0;
+  border:2px solid #fff;border-radius:50%;
+  color:white;background:var(--parent-accent);
+  box-shadow:inset 0 2px 4px #ffffff70,0 5px 14px #b6093833;
+}
+.parent-profile-button svg {width:63%;height:63%}
+.parent-profile-button:hover {filter:brightness(1.06)}
+.parent-profile-button:focus-visible {outline:2px solid var(--brand-ink);outline-offset:3px}
+@media (width < 576px) {
+  .role-parent.page-overview .page-heading {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;
+  }
+  .role-parent.page-overview .page-heading-copy {display:contents}
+  .role-parent.page-overview .page-heading p {grid-column:1 / -1}
+  .parent-profile-button {grid-area:1 / 2 / 3 / 3}
+}
 .role-parent .portal-nav {
-  display:grid;grid-template-columns:repeat(2,1fr) min(20vw,98px) repeat(2,1fr);
+  grid-template-columns:repeat(2,1fr) min(20vw,98px) repeat(2,1fr);
   align-items:center;gap:1px;
   position:fixed;inset:auto max(7px,env(safe-area-inset-right)) var(--parent-bottom) max(7px,env(safe-area-inset-left));
   margin:auto;width:auto;max-width:604px;min-height:0;height:auto;z-index:100;

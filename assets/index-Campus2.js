@@ -538,9 +538,11 @@ function walletGuide() {
     </div>`;
 }
 function mi() {
+  const profileLabel = v("Parent Profile");
   return Y(v("PARENT DASHBOARD"), v("Hello, {0}!", [D(k.parent.name)]),
     v("Manage school spending and keep your children ready for the canteen."),
-    G(v("Parent Profile"), "parent-profile", "users-round", "outline")) + `
+    `<button type="button" class="parent-profile-button" data-action="parent-profile"
+      aria-label="${profileLabel}" title="${profileLabel}" aria-haspopup="dialog">${W("user-round")}</button>`) + `
     <div class="parent-overview-grid">
       <div class="parent-wallet-column">
         ${di()}
@@ -877,11 +879,12 @@ const parentTabIcons = {
     <path d="M12 7.5V12l3.25 2.1"/>`
 };
 
-function zi([id, icon, label], dock = false) {
+function zi([id, icon, label], surface = "drawer") {
+  const dock = surface === "dock";
   const parentTab = dock && L === "parent";
   const center = dock && id === (L === "merchant" ? "scan" : K[L][0][0]);
   const iconOnly = parentTab && center;
-  const unread = dock && id === "messages";
+  const unread = surface !== "drawer" && id === "messages";
   const artwork = parentTab
     ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${parentTabIcons[id]}</svg>`
     : W(icon);
@@ -899,19 +902,22 @@ function X(){
   const viewport = parentScreen ? normalViewport + ", maximum-scale=1, user-scalable=no" : normalViewport;
   if (loginViewport.content !== viewport) loginViewport.content = viewport;
   if(ii.disconnect(),F.classList.toggle(`entry-shell`,!L),!L){F.innerHTML=ki(),oi();fitParentLogin();return}let e={overview:mi,wallet:()=>Y(v(`PARENT PORTAL`),v(`Wallet`),v(`Buy Jomkumpul points and review your wallet transactions.`))+`<div class="wallet-page">${di()}</div>${walletActivity()}`,children:()=>Y(v(`PARENT PORTAL`),v(`Children`),v(`Create a static school QR card for each child.`),G(v("Manage children"), "manage-children", "users-round"))+fi()+Zt(k,!1),activity:parentActivity,checkout:hi,scan:scanPage,settings:gi,records:_i,settlements:vi,dashboard:Mi,accounts:Ni,transactions:Fi,messages:Ii},t=v(P[L]),[n,r,i]=K[L],a=L===`merchant`?[[`checkout`,`tab-checkout`,`Checkout`],[`records`,`tab-sales`,`Sales`],[`scan`,`tab-scan`,`Scan QR`],[`settings`,`tab-settings`,`Setting`],[`messages`,`headset`,`Support`]]:L==="parent"?[r,i,n,$r,K.parent[3]]:[r,i,n,$r];F.innerHTML=`<div class="workspace app-shell role-${L} page-${B}">
-    ${L==="parent" ? "" : `<aside class="app-sidebar" aria-label="${t}">
+    <aside class="app-sidebar" aria-label="${t}">
       <a class="brand sidebar-brand" href="#" data-action="home">${Zr}</a>
       <p class="sidebar-role">${v(`{0} PORTAL`,[t.toUpperCase()])}</p>
-      <nav class="sidebar-nav" aria-label="${v(`All portal pages`)}">${[...K[L],$r].map(e=>zi(e,!0)).join(``)}</nav>
-      <div class="sidebar-foot">${(L===`parent`?k.parent.name:L===`merchant`?z?.company:``)?`<div class="sidebar-user"><span class="sidebar-avatar">${D((L===`parent`?k.parent.name:z.company).slice(0,1))}</span><div><strong>${D(L===`parent`?k.parent.name:z.company)}</strong><small>${t}</small></div></div>`:``}${G(v(L===`parent`?`Sign out`:`Switch account`),`logout`,`log-out`,`outline`)}</div>
-    </aside>`}
+      <nav class="sidebar-nav" aria-label="${v(`All portal pages`)}">${[...K[L],$r].map(e=>zi(e,"sidebar")).join(``)}</nav>
+      <div class="sidebar-foot">
+        ${(L===`parent`?k.parent.name:L===`merchant`?z?.company:``)?`<div class="sidebar-user"><span class="sidebar-avatar">${D((L===`parent`?k.parent.name:z.company).slice(0,1))}</span><div><strong>${D(L===`parent`?k.parent.name:z.company)}</strong><small>${t}</small></div></div>`:``}
+        ${L === "parent" ? "" : G(v("Switch account"),"logout","log-out","outline")}
+      </div>
+    </aside>
     <div class="app-body">
     ${Ti()}
     <main class="container-fluid content-width portal-main">${L===`parent`?li():``}${e[B]()}</main>
     ${Oi()}
     </div>
     <nav class="nav portal-nav" aria-label="${v(`{0} navigation`,[t])}">
-      ${a.map(e=>zi(e,!0)).join(``)}
+      ${a.map(e=>zi(e,"dock")).join(``)}
       ${L!==`admin`?``:`<button type="button" class="nav-button${a.some(([e])=>B===e)?``:` active`}" data-action="menu" aria-haspopup="dialog">
         <span class="nav-icon">${W(`menu`)}</span><span class="nav-text">${v(`Menu`)}</span>
       </button>`}
