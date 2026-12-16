@@ -873,7 +873,7 @@ function portalLogin(role){
         ${admin ? "" : `<div class="pw-or">${loginText("or", "atau")}</div>
         <button class="pw-register" type="button" data-action="sign-up-role" data-id="${role}">${outline(user+'<path d="M19 5v6m-3-3h6"/>')}${loginText("Register Now", "Daftar Sekarang")}</button>`}
       </form>
-      <a href="${admin ? "/admin" : "/"}">← ${loginText("Back", "Kembali")}</a>
+      ${admin ? '<a href="/admin">← Kembali</a>' : ""}
     </section>
   </main>`;
 }
