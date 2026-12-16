@@ -972,6 +972,7 @@ function X(){
   if (loginViewport.content !== viewport) loginViewport.content = viewport;
   ii.disconnect();
   F.classList.toggle("entry-shell", !L);
+  F.classList.toggle("portal-login-surface", !L && ["parent", "merchant"].includes(portalRole()));
   if (!L) return renderEntry();
   let e={overview:mi,wallet:()=>Y(v(`PARENT PORTAL`),v(`Wallet`),v(`Buy Jomkumpul points and review your wallet transactions.`))+`<div class="wallet-page">${di()}</div>${walletActivity()}`,children:()=>Y(v(`PARENT PORTAL`),v(`Children`),v(`Create a static school QR card for each child.`),G(v("Manage children"), "manage-children", "users-round"))+fi()+Zt(k,!1),activity:parentActivity,checkout:hi,scan:scanPage,settings:gi,records:_i,settlements:vi,dashboard:Mi,accounts:Ni,transactions:Fi,messages:Ii},t=v(P[L]),[n,r,i]=K[L],a=L===`merchant`?[[`checkout`,`tab-checkout`,`Checkout`],[`records`,`tab-sales`,`Sales`],[`scan`,`tab-scan`,`Scan QR`],[`settings`,`tab-settings`,`Setting`],[`messages`,`headset`,`Support`]]:L==="parent"?[r,i,n,$r,K.parent[3]]:[r,i,n,$r];F.innerHTML=`<div class="workspace app-shell role-${L} page-${B}">
     <aside class="app-sidebar" aria-label="${t}">

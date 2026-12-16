@@ -1,12 +1,19 @@
 html:has(.portal-home,.portal-loading),body:has(.portal-home,.portal-loading) {
   overflow:hidden;overscroll-behavior:none;background:#ffd1eb!important;
 }
-.portal-home,.portal-loading {
+/* Keep the backdrop at both screen edges even when the keyboard resizes the form. */
+.portal-home,.portal-loading,.portal-login-surface {
   position:fixed;inset:0;height:100dvh;overflow:hidden;touch-action:none;
+  background:url(parent-waves.svg) center/100% 100%,radial-gradient(white,#fff0fa);
+}
+.portal-home,.portal-loading {
   padding:max(1.5dvh,env(safe-area-inset-top)) 0 max(4dvh,env(safe-area-inset-bottom));
   display:grid;justify-items:center;align-items:center;
-  background:url(parent-waves.svg) center/100% 100%,radial-gradient(white,#fff0fa);
   color:#310b31;text-align:center;
+}
+.portal-login-surface > :is(.portal-loading,.pw-entry) {
+  position:absolute;
+  background:transparent;
 }
 .portal-loading {
   background:#fbfbfd;color:#ff5a89;align-content:center;gap:10px;font-size:18px;
@@ -55,7 +62,7 @@ html:has(.portal-home,.portal-loading),body:has(.portal-home,.portal-loading) {
   .portal-card span:last-of-type {font-size:min(1.85vw,2.7dvh,21px)}
 }
 @media(max-aspect-ratio:4/5){
-  .portal-home {
+  .portal-home,.portal-login-surface {
     background:radial-gradient(ellipse 85% 8% at 22% 105%,#ff67ac 98%,transparent),
       radial-gradient(ellipse 75% 9% at 90% 105%,#ffadd6 98%,transparent),
       radial-gradient(white,#fff1fa);

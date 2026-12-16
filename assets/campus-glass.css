@@ -1651,15 +1651,11 @@ html:has(.pw-entry), body:has(.pw-entry) {
   container:login / size;
 }
 .pw-entry #login-form .pw-input input { font-size:max(16px,calc(1.32 * var(--unit, 0px))) !important; }
-html:has(.parent-login), body:has(.parent-login) {
-  position:fixed;
-  inset:0;
-  min-width:0;
-  overflow:clip;
-}
-#app:has(.parent-login) { height:100%; min-height:0; overflow:clip; }
+html:has(.portal-login-surface), body:has(.portal-login-surface) { min-width:0; }
 .parent-login {
   --unit:min(1vw, calc(var(--login-height, 100dvh) * .018), 20px);
+}
+.portal-login-surface .pw-entry {
   /* The keyboard can already cover the bottom safe area. */
   --covered:max(0px, 100dvh - var(--login-height, 100dvh) - var(--login-top, 0px));
   top:var(--login-top, 0px);
@@ -1714,11 +1710,16 @@ html:has(.parent-login), body:has(.parent-login) {
   .pw-options { font-size:12px; }
   .pw-entry #login-form .pw-options button { font-size:12px!important; }
   .pw-entry form .pw-go,.pw-entry form .pw-register { min-height:44px; }
-  .pw-entry:not(.parent-login) { padding:max(5px,env(safe-area-inset-top)) 0 max(5px,env(safe-area-inset-bottom)); }
+  .pw-entry { padding:max(5px,env(safe-area-inset-top)) 0 max(5px,env(safe-area-inset-bottom)); }
   .parent-login:has(.entry-language) .pw-brand { max-width:min(45vw, 100vw - 208px); }
   @container login (height < 610px) {
     .parent-login .pw-brand { min-height:44px; object-fit:contain; }
     .parent-login .pw-family { width:auto; max-width:90%; max-height:min(67cqh, 100cqh - 60px); }
+  }
+}
+@media (max-aspect-ratio:4/5) {
+  .portal-login-surface .pw-entry {
+    padding-bottom:max(5px, max(4dvh, env(safe-area-inset-bottom)) - var(--covered));
   }
 }
 @container login (height < 610px) {
