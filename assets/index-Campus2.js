@@ -1,5 +1,5 @@
 import { addPortalLanguages } from "./portal-languages.js";
-import { whatsappApiUrl, whatsappRequest } from "./campus-whatsapp.js";
+import { emailRequest } from "./campus-email.js";
 import { tamilSchools } from "./campus-tamil-schools.js";
 import {
   createTabung, tabungUnlocksAt, tabungAmount, saveToTabung,
@@ -1103,12 +1103,15 @@ function registrationPassword(name, label) {
 function registrationScreen(step) {
   const draft = parentRegistration;
   draft.step = step;
-  const next = (title, label, content) => Z(v(title).replace("JK-Campus", "JK‑Campus"), `
-    <form id="parent-onboarding-form" data-step="${step}" class="parent-onboarding">
-      ${step === "intro" ? "" : registrationLogo}
-      ${content}
-      ${Gi(step === "intro" ? v(label) + W("arrow-right") : v(label))}
-    </form>`);
+  const next = (title, label, content) => {
+    Z(v(title).replace("JK-Campus", "JK‑Campus"), `
+      <form id="parent-onboarding-form" data-step="${step}" class="parent-onboarding">
+        ${step === "intro" ? "" : registrationLogo}
+        ${content}
+        ${Gi(step === "intro" ? v(label) + W("arrow-right") : v(label))}
+      </form>`);
+    I.scrollTop = 0;
+  };
   const details = entries => `<dl class="parent-profile-details">${entries.map(([label, value]) =>
     `<div><dt>${v(label)}</dt><dd>${D(value)}</dd></div>`).join("")}</dl>`;
   const back = label => G(v(label), "parent-onboarding-back", "", "outline");
@@ -1128,7 +1131,7 @@ function registrationScreen(step) {
         <li><span aria-hidden="true">${W("qr-code")}</span><div><h3>${v("Get your student QR")}</h3>
           <p>${v("Add your child after registration to create their QR card for school.")}</p></div></li>
       </ol>
-      <p class="demo-onboarding-note">${v("This is a browser demo. Use sample personal details and a sample ID image. WhatsApp verification requires a mobile number you control.")}</p>
+      <p class="demo-onboarding-note">${v("Use an email address you can access. This browser demo stores your details locally, so use sample personal details and a sample ID image.")}</p>
       <label class="parent-registration-ready">
         <input type="checkbox" name="documentsReady" required>
         <span>${v("I’m a parent or guardian and have a sample ID ready.")}</span>
@@ -1144,18 +1147,30 @@ function registrationScreen(step) {
       <p>${v("Use 8–20 characters with a number and both uppercase and lowercase letters.")}</p>
       ${registrationPassword("confirmation", "Confirm password")}
       ${back("Edit contact details")}`);
-    case "confirm": return next("Confirm your details", "Confirm", `
+    case "confirm": return next("Confirm your details", "Send code by email", `
       ${details([["Email", draft.email], ["Mobile number", "+" + draft.phone]])}
+      <p class="email-code-note">${v("We’ll email you a six-digit verification code.")}</p>
       ${back("Edit contact details")}`);
     case "duplicate": return next("Registration error", "Edit contact details", `<p role="alert">${D(draft.error)}</p>`);
     case "verify": {
-      const challenge = draft.challenge;
-      return next("Enter Verification Code", "Verify code", `
-        <p>${v("Mobile number ending in {0}", [D(draft.phone.slice(-4))])}</p>
-        ${G(v("Get code via WhatsApp"), "parent-whatsapp-code", "", "outline")}
-        ${!whatsappApiUrl ? `<p class="demo-onboarding-note">${v("WhatsApp verification is not configured for this deployment.")}</p>` : ""}
-        ${challenge ? `<p role="status">${v("Check WhatsApp for your code. It expires five minutes after it was sent.")}</p>` : ""}
-        ${Q(v("Verification code"), "otp", "text", 'inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code"')}`);
+      next("Verify your email", "Verify code", `
+        <p class="email-code-note" role="status">${v("We sent a six-digit code to {0}.", ["<strong>" + D(draft.email) + "</strong>"])}</p>
+        ${Q(v("Verification code"), "otp", "text", 'inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" aria-describedby="email-code-hint"')}
+        <p id="email-code-hint" class="email-code-note">${v("The code expires in 5 minutes. Check your spam folder if it hasn’t arrived.")}</p>
+        <div class="email-code-actions">
+          <button type="button" class="button text" data-action="parent-resend-email" disabled>${v("Resend code")}</button>
+          ${back("Edit contact details")}
+        </div>`);
+      const resend = I.querySelector('[data-action="parent-resend-email"]');
+      function countdown() {
+        if (!I.open || !resend.isConnected || parentRegistration !== draft) return;
+        const seconds = Math.ceil((draft.challenge.resendAt - Date.now()) / 1000);
+        resend.textContent = seconds > 0 ? v("Resend in {0}s", [seconds]) : v("Resend code");
+        resend.disabled = seconds > 0;
+        if (seconds > 0) setTimeout(countdown, 1000);
+      }
+      countdown();
+      return;
     }
     case "activate": return next("Activate JK-Campus Wallet", "Activate now", `
       <div class="parent-onboarding-hero"><img src="/assets/campus-wallet-mascot.webp" alt="">
@@ -1185,6 +1200,46 @@ function registrationScreen(step) {
   }
 }
 
+async function parentEmailStep(form, code) {
+  const draft = parentRegistration;
+  if (!draft || L || !form.isConnected || !I.open) return;
+  const sending = code === undefined;
+  const { email, challenge } = draft;
+  const error = form.querySelector(".error");
+  const submit = form.querySelector('[type="submit"]');
+  if (submit.disabled) return;
+  const label = submit.textContent;
+  const current = () => I.open && form.isConnected && parentRegistration === draft && draft.email === email;
+  error.textContent = "";
+  submit.disabled = true;
+  submit.textContent = v(sending ? "Sending code…" : "Verifying…");
+  try {
+    if (sending) {
+      const result = await emailRequest("start", {email, language: g});
+      if (!current()) return;
+      draft.challenge = {...result, email};
+      return registrationScreen("verify");
+    }
+    if (!challenge || challenge.email !== email) {
+      throw Error("Request a new verification code.");
+    }
+    if (!/^[0-9]{6}$/.test(code)) throw Error("Enter the six-digit code from your email.");
+    await emailRequest("verify", {email, session: challenge.session, code});
+    if (!current()) return;
+    delete draft.challenge;
+    draft.verifiedEmail = email;
+    return registrationScreen("activate");
+  } catch (failure) {
+    if (current()) {
+      error.textContent = v(failure.message);
+      if (!sending) form.elements.otp.select();
+    }
+  } finally {
+    submit.disabled = false;
+    submit.textContent = label;
+  }
+}
+
 async function submitParentRegistration(step, values, form) {
   const draft = parentRegistration;
   if (L || !draft || draft.step !== step) return;
@@ -1196,6 +1251,8 @@ async function submitParentRegistration(step, values, form) {
     case "duplicate": return registrationScreen("contact");
     case "contact": {
       const contact = qi(value("name"), value("email"), value("phone"));
+      delete draft.challenge;
+      delete draft.verifiedEmail;
       draft.name = value("name");
       draft.email = contact.email.toLowerCase();
       draft.phone = normalizedParentPhone(contact.phone);
@@ -1212,20 +1269,8 @@ async function submitParentRegistration(step, values, form) {
     case "confirm":
       try { A(); checkParentContact(k, draft.email, draft.phone); }
       catch (error) { draft.error = error.message; return registrationScreen("duplicate"); }
-      delete draft.challenge;
-      return registrationScreen("verify");
-    case "verify": {
-      const challenge = draft.challenge;
-      if (!challenge || Date.now() >= challenge.expiresAt) throw Error(v("Request a new verification code."));
-      const result = await whatsappRequest("verify", {phone: "+" + draft.phone, session: challenge.session, code: value("otp")});
-      if (!form.isConnected || parentRegistration !== draft) return;
-      if (!result.verified) {
-        if (result.session) draft.challenge = result;
-        throw Error(v(result.error || "The verification code was not accepted."));
-      }
-      delete draft.challenge;
-      return registrationScreen("activate");
-    }
+      return parentEmailStep(form);
+    case "verify": return parentEmailStep(form, value("otp"));
     case "activate": return registrationScreen("identity");
     case "identity": {
       const birthDate = value("birthDate");
@@ -1254,6 +1299,7 @@ async function submitParentRegistration(step, values, form) {
       if (!form.isConnected || parentRegistration !== draft) return;
       return registrationScreen("confirm-pin");
     case "confirm-pin": {
+      if (!draft.verifiedEmail || draft.verifiedEmail !== draft.email) return registrationScreen("confirm");
       if (await caHash(value("pin"), draft.walletPin.salt) !== draft.walletPin.hash) throw Error(v("PINs do not match."));
       if (!form.isConnected || parentRegistration !== draft) return;
       const now = new Date();
@@ -1262,7 +1308,7 @@ async function submitParentRegistration(step, values, form) {
         checkParentContact(state, draft.email, draft.phone);
         state.parent = {
           id: crypto.randomUUID(), parentCode: parentReference(draft.birthDate, now),
-          name: draft.name, nickname: draft.name, email: draft.email, phone: "+" + draft.phone,
+          name: draft.name, nickname: draft.name, email: draft.verifiedEmail, emailVerified: true, phone: "+" + draft.phone,
           nationality: draft.nationality, birthDate: draft.birthDate, identityNumber: draft.identityNumber,
           address: draft.address, photo: draft.photo, identification: draft.identification,
           credential: draft.credential, walletPin: draft.walletPin, registeredAt: now.toISOString()
@@ -1380,24 +1426,10 @@ async function Xi(e){let t=zt(e),n=`${G(v(`Print`),`print-qr`,`printer`,`outline
 }
 case "parent-onboarding-back":
   if (L || !parentRegistration) return;
-  return registrationScreen({password: "contact", confirm: "contact", "review-id": "capture", "confirm-pin": "pin"}[parentRegistration.step]);
-case "parent-whatsapp-code": {
-  const draft = parentRegistration;
-  if (L || draft?.step !== "verify" || t.disabled) return;
-  t.disabled = true;
-  const error = I.querySelector(".error");
-  error.textContent = "";
-  try {
-    const result = await whatsappRequest("start", {phone: "+" + draft.phone});
-    if (parentRegistration !== draft || !t.isConnected) return;
-    if (!result.session || !Number.isFinite(result.expiresAt)) throw Error(v("WhatsApp verification is temporarily unavailable."));
-    draft.challenge = result;
-    return registrationScreen("verify");
-  } catch (failure) {
-    if (t.isConnected) error.textContent = v(failure.message);
-  } finally { t.disabled = false; }
-  return;
-}
+  return registrationScreen({password: "contact", confirm: "contact", verify: "contact", "review-id": "capture", "confirm-pin": "pin"}[parentRegistration.step]);
+case "parent-resend-email":
+  if (parentRegistration?.step !== "verify" || t.disabled || Date.now() < parentRegistration.challenge.resendAt) return;
+  return parentEmailStep(t.form);
 case "parent-profile":
   if (L !== "parent") return;
   A();

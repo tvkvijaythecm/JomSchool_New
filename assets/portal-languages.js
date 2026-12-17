@@ -96,10 +96,6 @@ const phrases = {
     "Tukar gambar",
     "படத்தை மாற்றவும்"
   ],
-  "Check WhatsApp for your code. It expires five minutes after it was sent.": [
-    "Semak kod di WhatsApp. Kod tamat tempoh lima minit selepas dihantar.",
-    "WhatsApp குறியீடு அனுப்பப்பட்ட ஐந்து நிமிடங்களில் காலாவதியாகும்."
-  ],
   "Check that the image is clear, fully in frame, and free of glare.": [
     "Pastikan gambar jelas, lengkap dan tanpa silau.",
     "படம் தெளிவாகவும் முழுமையாகவும் ஒளிப்பிரதிபலிப்பின்றியும் இருக்க வேண்டும்."
@@ -188,10 +184,6 @@ const phrases = {
     "Masukkan 10 hingga 10,000 mata dalam nombor bulat.",
     "10 முதல் 10,000 வரை முழு எண் புள்ளிகளை உள்ளிடவும்."
   ],
-  "Enter Verification Code": [
-    "Masukkan kod pengesahan",
-    "சரிபார்ப்புக் குறியீட்டை உள்ளிடவும்"
-  ],
   "Enter a nickname.": [
     "Masukkan nama panggilan.",
     "புனைப்பெயரை உள்ளிடவும்."
@@ -223,10 +215,6 @@ const phrases = {
   "Gender": [
     "Jantina",
     "பாலினம்"
-  ],
-  "Get code via WhatsApp": [
-    "Dapatkan kod melalui WhatsApp",
-    "WhatsApp வழியாகக் குறியீடு பெறவும்"
   ],
   "Get your student QR": [
     "Dapatkan QR pelajar",
@@ -264,10 +252,6 @@ const phrases = {
     "Nombor telefon bimbit",
     "கைபேசி எண்"
   ],
-  "Mobile number ending in {0}": [
-    "Nombor telefon berakhir dengan {0}",
-    "{0} இல் முடியும் கைபேசி எண்"
-  ],
   "Monthly": [
     "Bulanan",
     "மாதந்தோறும்"
@@ -276,6 +260,7 @@ const phrases = {
     "Kewarganegaraan",
     "குடியுரிமை"
   ],
+  "Next": ["Seterusnya", "அடுத்து"],
   "Next eligible date: {0}": [
     "Tarikh layak seterusnya: {0}",
     "அடுத்த தகுதி தேதி: {0}"
@@ -460,10 +445,6 @@ const phrases = {
     "Demo pelayar ini sudah mempunyai akaun ibu bapa.",
     "இந்த உலாவி மாதிரியில் பெற்றோர் கணக்கு ஏற்கெனவே உள்ளது."
   ],
-  "This is a browser demo. Use sample personal details and a sample ID image. WhatsApp verification requires a mobile number you control.": [
-    "Ini demo pelayar. Gunakan butiran peribadi dan gambar ID contoh. Pengesahan WhatsApp memerlukan nombor telefon anda sendiri.",
-    "இது உலாவிச் சோதனை. மாதிரி விவரங்களையும் மாதிரி அடையாளப் படத்தையும் பயன்படுத்தவும். WhatsApp சரிபார்ப்புக்கு உங்கள் கைபேசி எண் தேவை."
-  ],
   "This withdrawal is no longer pending.": [
     "Pengeluaran ini tidak lagi menunggu semakan.",
     "இந்தக் கோரிக்கை இனி நிலுவையில் இல்லை."
@@ -479,6 +460,78 @@ const phrases = {
   "Use a sample ID image only. Photograph it or choose an image file.": [
     "Gunakan gambar ID contoh sahaja. Ambil gambar atau pilih fail gambar.",
     "மாதிரி அடையாளப் படத்தை மட்டும் பயன்படுத்தவும். படம் எடுக்கவும் அல்லது கோப்பைத் தேர்வு செய்யவும்."
+  ],
+  "Use an email address you can access. This browser demo stores your details locally, so use sample personal details and a sample ID image.": [
+    "Gunakan alamat e-mel yang boleh anda akses. Demo ini menyimpan maklumat dalam pelayar anda. Gunakan butiran peribadi dan gambar dokumen pengenalan contoh sahaja.",
+    "நீங்கள் அணுகக்கூடிய மின்னஞ்சல் முகவரியைப் பயன்படுத்தவும். இந்த மாதிரிச் செயலி உங்கள் விவரங்களை உலாவியில் சேமிக்கும். மாதிரி விவரங்களையும் மாதிரி அடையாள அட்டைப் படத்தையும் மட்டும் பயன்படுத்தவும்."
+  ],
+  "Send code by email": [
+    "Hantar kod melalui e-mel",
+    "மின்னஞ்சலில் குறியீட்டை அனுப்பவும்"
+  ],
+  "We’ll email you a six-digit verification code.": [
+    "Kami akan menghantar kod pengesahan enam digit ke e-mel anda.",
+    "உங்கள் மின்னஞ்சலுக்கு ஆறு இலக்கச் சரிபார்ப்புக் குறியீட்டை அனுப்புவோம்."
+  ],
+  "Verify your email": [
+    "Sahkan e-mel anda",
+    "மின்னஞ்சலைச் சரிபார்க்கவும்"
+  ],
+  "We sent a six-digit code to {0}.": [
+    "Kami telah menghantar kod enam digit ke {0}.",
+    "{0} என்ற முகவரிக்கு ஆறு இலக்கக் குறியீட்டை அனுப்பியுள்ளோம்."
+  ],
+  "The code expires in 5 minutes. Check your spam folder if it hasn’t arrived.": [
+    "Kod ini tamat tempoh dalam 5 minit. Semak folder spam jika e-mel belum diterima.",
+    "குறியீடு 5 நிமிடங்களில் காலாவதியாகும். மின்னஞ்சல் வரவில்லை என்றால் ஸ்பேம் கோப்புறையைப் பார்க்கவும்."
+  ],
+  "Resend code": [
+    "Hantar semula kod",
+    "குறியீட்டை மீண்டும் அனுப்பவும்"
+  ],
+  "Resend in {0}s": [
+    "Hantar semula dalam {0} saat",
+    "{0} வினாடிகளில் மீண்டும் அனுப்பலாம்"
+  ],
+  "Sending code…": [
+    "Menghantar kod…",
+    "குறியீடு அனுப்பப்படுகிறது…"
+  ],
+  "Verifying…": [
+    "Mengesahkan…",
+    "சரிபார்க்கப்படுகிறது…"
+  ],
+  "Enter a valid email address.": [
+    "Masukkan alamat e-mel yang sah.",
+    "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்."
+  ],
+  "Enter the six-digit code from your email.": [
+    "Masukkan kod enam digit yang diterima melalui e-mel.",
+    "மின்னஞ்சலில் வந்த ஆறு இலக்கக் குறியீட்டை உள்ளிடவும்."
+  ],
+  "That code is incorrect. Try again.": [
+    "Kod itu salah. Cuba lagi.",
+    "குறியீடு தவறானது. மீண்டும் முயலவும்."
+  ],
+  "This code has expired or can no longer be used. Request a new code.": [
+    "Kod ini telah tamat tempoh atau tidak lagi boleh digunakan. Minta kod baharu.",
+    "இந்தக் குறியீடு காலாவதியாகிவிட்டது அல்லது இனி பயன்படுத்த முடியாது. புதிய குறியீட்டைக் கோரவும்."
+  ],
+  "Please wait a minute before requesting another code.": [
+    "Sila tunggu seminit sebelum meminta kod baharu.",
+    "புதிய குறியீட்டைக் கோர ஒரு நிமிடம் காத்திருக்கவும்."
+  ],
+  "Too many codes requested. Please try again later.": [
+    "Anda telah mencapai had permintaan kod. Sila cuba lagi kemudian.",
+    "குறியீடு கோருவதற்கான வரம்பை எட்டிவிட்டீர்கள். பின்னர் மீண்டும் முயலவும்."
+  ],
+  "Email verification is temporarily unavailable. Please try again.": [
+    "Pengesahan e-mel tidak tersedia buat sementara waktu. Sila cuba lagi.",
+    "மின்னஞ்சல் சரிபார்ப்பு தற்காலிகமாகக் கிடைக்கவில்லை. மீண்டும் முயலவும்."
+  ],
+  "Email verification is not configured for this deployment.": [
+    "Pengesahan e-mel belum dikonfigurasi untuk laman ini.",
+    "இந்தத் தளத்தில் மின்னஞ்சல் சரிபார்ப்பு இன்னும் அமைக்கப்படவில்லை."
   ],
   "Verification code": [
     "Kod pengesahan",
@@ -499,14 +552,6 @@ const phrases = {
   "Wait until the pending Tabung withdrawal has been reviewed before removing this child.": [
     "Tunggu semakan pengeluaran Tabung sebelum mengeluarkan anak ini.",
     "இந்தப் பிள்ளையை நீக்கும் முன் Tabung கோரிக்கை பரிசீலிக்கப்படும் வரை காத்திருக்கவும்."
-  ],
-  "WhatsApp verification is not configured for this deployment.": [
-    "Pengesahan WhatsApp belum dikonfigurasi.",
-    "WhatsApp சரிபார்ப்பு அமைக்கப்படவில்லை."
-  ],
-  "WhatsApp verification is temporarily unavailable.": [
-    "Pengesahan WhatsApp tidak tersedia buat sementara waktu.",
-    "WhatsApp சரிபார்ப்பு தற்காலிகமாகக் கிடைக்கவில்லை."
   ],
   "Withdrawal availability": [
     "Kelayakan pengeluaran",

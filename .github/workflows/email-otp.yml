@@ -1,6 +1,6 @@
-name: Deploy WhatsApp OTP
+name: Deploy email OTP
 on: workflow_dispatch
-concurrency: jk-campus-whatsapp
+concurrency: jk-campus-email
 permissions:
   contents: read
 
@@ -14,11 +14,9 @@ jobs:
     outputs:
       url: ${{ steps.endpoint.outputs.url }}
     env:
-      STACK: jk-campus-whatsapp
+      STACK: jk-campus-email
       AWS_REGION: ${{ vars.AWS_REGION }}
-      FROM_NUMBER: ${{ vars.WHATSAPP_FROM }}
-      TEMPLATE: ${{ vars.WHATSAPP_TEMPLATE }}
-      LANGUAGE: ${{ vars.WHATSAPP_LANGUAGE }}
+      FROM_EMAIL: ${{ vars.SES_FROM_EMAIL }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,14 +24,13 @@ jobs:
       - name: Check settings
         env:
           ROLE: ${{ vars.AWS_ROLE_ARN }}
-          KEY: ${{ secrets.SENDZEN_API_KEY }}
         run: |
           set -eu
-          for item in ROLE AWS_REGION FROM_NUMBER TEMPLATE LANGUAGE KEY; do
+          for item in ROLE AWS_REGION FROM_EMAIL; do
             if [[ -z "${!item}" ]]; then echo "::error::Missing $item"; exit 1; fi
           done
-          node --check whatsapp-otp/api.mjs
-          node --check whatsapp-otp/triggers.mjs
+          node --check email-otp/api.mjs
+          node --check email-otp/message.mjs
       - uses: aws-actions/setup-sam@v2
       - uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -41,15 +38,13 @@ jobs:
           aws-region: ${{ vars.AWS_REGION }}
       - name: Deploy verification stack
         env:
-          KEY: ${{ secrets.SENDZEN_API_KEY }}
           SAM_CLI_TELEMETRY: '0'
         run: |
-          sam validate -t whatsapp-otp/template.yaml
-          sam deploy -t whatsapp-otp/template.yaml --stack-name "$STACK" \
+          sam validate -t email-otp/template.yaml
+          sam deploy -t email-otp/template.yaml --stack-name "$STACK" \
             --resolve-s3 --capabilities CAPABILITY_IAM --no-confirm-changeset \
             --no-fail-on-empty-changeset --parameter-overrides \
-            AllowedOrigin=https://jkcampus.vercel.app "SendZenApiKey=$KEY" \
-            "WhatsAppFrom=$FROM_NUMBER" "WhatsAppTemplate=$TEMPLATE" "WhatsAppLanguage=$LANGUAGE"
+            "FromEmail=$FROM_EMAIL"
       - id: endpoint
         run: |
           url=$(aws cloudformation describe-stacks --stack-name "$STACK" \
@@ -69,10 +64,10 @@ jobs:
         env:
           API_URL: ${{ needs.deploy.outputs.url }}
         run: |
-          node whatsapp-otp/connect.cjs
+          node email-otp/connect.cjs
           git diff --check
           if git diff --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Connect JK-Campus WhatsApp verification" -- assets/campus-whatsapp.js campus-sw.js
+          git commit -m "Connect JK-Campus email verification" -- assets/campus-email.js campus-sw.js
           git push origin HEAD:main

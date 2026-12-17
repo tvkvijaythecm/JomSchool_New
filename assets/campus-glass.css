@@ -1478,6 +1478,21 @@ dialog .parent-onboarding :is(.form-control,.parent-profile-details) {
   width: 100%;
 }
 .parent-onboarding .form-control:focus { outline: 2px solid #d11768; }
+.parent-onboarding .email-code-note { margin: 0; text-align: center; }
+dialog .parent-onboarding input.form-control[name="otp"] {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .35em;
+}
+.email-code-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.email-code-actions .button { white-space: normal; min-height: 44px; }
+.email-code-actions .button:disabled { color: #705b6d; opacity: 1; cursor: default; }
+@media (max-height: 660px) {
+  .parent-onboarding[data-step="verify"] { gap: 10px; }
+  .parent-onboarding[data-step="verify"] .registration-logo { width: 112px; margin-block: 4px; }
+}
 .registration-password { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; }
 .registration-password label { font-weight: 600; }
 .registration-password .form-control { grid-area: 2 / 1; padding-right: 48px; min-height: 48px; }

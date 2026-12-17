@@ -1,13 +1,25 @@
 # JomSchool_New
-## WhatsApp OTP
 
-Parent registration uses an AWS Cognito custom challenge and a SendZen WhatsApp authentication template. The implementation adapts the WhatsApp-only flow from the [Sprouto reference](https://github.com/Sprouto-InfoSolutions/AWS-Cognito-WhatsApp-OTP-Authentication).
+## Parent registration by email
 
-1. In SendZen, connect your WhatsApp Business sender and get an approved authentication template with a copy-code button.
-2. Deploy `whatsapp-otp/template.yaml` with AWS SAM in your AWS account. Set `AllowedOrigin` to the exact JK-Campus website origin. Set `SendZenApiKey`, `WhatsAppFrom`, `WhatsAppTemplate`, and `WhatsAppLanguage` in the AWS deployment. Keep the API key out of source control and frontend configuration.
-3. Set `whatsappApiUrl` in `assets/campus-whatsapp.js` to the public `VerificationApiUrl` stack output and redeploy the website.
-4. In parent registration, use a mobile number you control. Select **Get code via WhatsApp**, enter the received code, and check that registration advances to wallet activation.
+Parents confirm their email address with a six-digit code before activating their JK-Campus wallet. The mobile number stays on the parent profile as contact information. Parents choose a separate six-digit wallet PIN during activation.
 
-The Cognito challenge expires after five minutes or five failed answers. The service allows one delivery per minute and up to five per UTC day per number. SendZen and WhatsApp charges depend on your account and template. When the endpoint is unset, registration stops at the verification step.
+The verification service uses AWS Lambda, API Gateway, DynamoDB and Amazon Simple Email Service (SES). A code is valid for five minutes, for one use, and for up to five attempts. A new code replaces the previous one. Requests are limited to one per minute and five per UTC day per email address, and 30 per hour per IP address.
 
-The existing wallet, profile and sample ID storage remain browser-local demo features. This deployment verifies phone possession for the registration step and does not turn the static website into a production account or identity system.
+### Enable delivery with GitHub Actions
+
+1. In [Amazon SES](https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html), verify the sender email address or its domain in the AWS region you will deploy to. While the region is in the [SES sandbox](https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html), verify test recipients too. Request production access before accepting registrations from arbitrary email addresses.
+2. Configure an [AWS role for GitHub Actions OIDC](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws). Restrict its trust to this repository’s main branch. Give it permission to deploy the SAM stack, including its function role and deployment artifacts.
+3. In GitHub **Settings → Secrets and variables → Actions → Variables**, add `AWS_ROLE_ARN`, `AWS_REGION` and `SES_FROM_EMAIL`. Use the verified sender address alone, without a display name.
+4. On **main**, run **Actions → Deploy email OTP → Run workflow**. The workflow deploys the `jk-campus-email` stack, writes its public `VerificationApiUrl` to `assets/campus-email.js`, bumps the service worker cache version and pushes that change to main. The workflow needs permission to push to main. Keep AWS credentials out of the website.
+5. Once Vercel deploys the updated site, open **Parents → Register Now**, use an inbox you control, select **Send code by email**, then enter the code. Successful verification opens **Activate JK-Campus Wallet**.
+
+The default allowed origins are `https://jkcampus.suresh.app` and `https://jkcampus.vercel.app`. Registration stops at verification until the endpoint is configured and can send mail.
+
+### Manual deployment
+
+From the repository root, run `sam deploy --guided --template-file email-otp/template.yaml` with AWS credentials for the SES region. Enter the sender address for `FromEmail`. Run `API_URL='<VerificationApiUrl>' node email-otp/connect.cjs` using the stack output in place of the placeholder. Commit the updated client and service worker and redeploy the site.
+
+### Demo storage
+
+The account, wallet and sample ID image still live in the browser. Use sample personal details and a sample ID image. The service checks email access only. Production account and wallet operations would also require server-side storage and authorization.

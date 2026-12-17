@@ -1,0 +1,83 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: JK-Campus six-digit email verification using Amazon SES and DynamoDB
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Default: https://jkcampus.suresh.app
+  AlternateOrigin:
+    Type: String
+    Default: https://jkcampus.vercel.app
+  FromEmail:
+    Type: String
+    Description: Sender email address verified in Amazon SES in the deployment region
+    AllowedPattern: '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,63}$'
+
+Resources:
+  VerificationTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  VerificationHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+          - !Ref AlternateOrigin
+        AllowMethods: [POST, OPTIONS]
+        AllowHeaders: [content-type]
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 2
+        ThrottlingBurstLimit: 5
+
+  VerificationApi:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: api.handler
+      CodeUri: .
+      Timeout: 12
+      Environment:
+        Variables:
+          OTP_TABLE: !Ref VerificationTable
+          OTP_ALLOWED_ORIGINS: !Sub '${AllowedOrigin},${AlternateOrigin}'
+          SES_FROM_EMAIL: !Ref FromEmail
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:UpdateItem, dynamodb:PutItem]
+              Resource: !GetAtt VerificationTable.Arn
+            - Effect: Allow
+              Action: ses:SendEmail
+              Resource: !Sub 'arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/*'
+              Condition:
+                StringEquals:
+                  ses:FromAddress: !Ref FromEmail
+      Events:
+        Start:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref VerificationHttpApi
+            Path: /start
+            Method: POST
+        Verify:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref VerificationHttpApi
+            Path: /verify
+            Method: POST
+
+Outputs:
+  VerificationApiUrl:
+    Value: !Sub 'https://${VerificationHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
